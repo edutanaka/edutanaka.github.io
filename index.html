@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eduardo Tanaka</title>
-  <meta name="description" content="Performance de marketing, business intelligence e integrações com inteligência artificial.">
+  <title>Eduardo Tanaka — Growth Marketing & Data Analytics</title>
+  <meta name="description" content="Growth Marketing, Engenharia de Dados, Server-Side Tracking, Business Intelligence e Integrações com Inteligência Artificial.">
   <script>
     /* Persistent external_id for Meta EMQ via Zaraz */
     (function () {
@@ -45,23 +45,31 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #05060a;
-      --bg-elevated: #0c0f18;
+      --bg-elevated: #0b0e17;
+      --bg-card: rgba(12, 16, 26, 0.78);
       --text: #f4f7fb;
-      --muted: rgba(244, 247, 251, 0.62);
-      --faint: rgba(244, 247, 251, 0.38);
+      --muted: rgba(244, 247, 251, 0.64);
+      --faint: rgba(244, 247, 251, 0.4);
       --accent: #64ffda;
-      --accent-soft: rgba(100, 255, 218, 0.14);
+      --accent-soft: rgba(100, 255, 218, 0.12);
       --accent-glow: rgba(100, 255, 218, 0.35);
-      --violet: rgba(138, 92, 255, 0.22);
+      --blue: #3d7cff;
+      --blue-soft: rgba(61, 124, 255, 0.14);
+      --violet: #a855ff;
+      --violet-soft: rgba(168, 85, 255, 0.15);
+      --amber: #ffb443;
+      --amber-soft: rgba(255, 180, 67, 0.14);
       --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(100, 255, 218, 0.28);
       --radius: 18px;
       --font-display: "Syne", system-ui, sans-serif;
       --font-body: "DM Sans", system-ui, sans-serif;
-      --max: 1080px;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --max: 1120px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,23 +85,27 @@
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
+    /* Background Grid + Glows */
     .bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(900px 500px at 15% -10%, var(--violet), transparent 60%),
-        radial-gradient(700px 420px at 85% 10%, rgba(100, 255, 218, 0.12), transparent 55%),
-        radial-gradient(ellipse at center, #0b1020 0%, var(--bg) 70%);
+        radial-gradient(900px 500px at 15% -10%, rgba(168, 85, 255, 0.18), transparent 60%),
+        radial-gradient(750px 440px at 85% 12%, rgba(100, 255, 218, 0.12), transparent 55%),
+        radial-gradient(ellipse at center, #0a0f1e 0%, var(--bg) 72%);
     }
-    .bg::after {
-      content: "";
-      position: absolute;
+    .bg-grid {
+      position: fixed;
       inset: 0;
-      opacity: 0.35;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
       pointer-events: none;
-      mix-blend-mode: soft-light;
     }
     .blob {
       position: fixed;
@@ -102,9 +114,9 @@
       max-width: 520px;
       max-height: 520px;
       border-radius: 50%;
-      filter: blur(70px);
-      background: radial-gradient(circle, rgba(100, 255, 218, 0.18), transparent 70%);
-      top: 8%;
+      filter: blur(75px);
+      background: radial-gradient(circle, rgba(100, 255, 218, 0.16), transparent 70%);
+      top: 6%;
       left: 50%;
       transform: translateX(-50%);
       z-index: -1;
@@ -112,6 +124,7 @@
       pointer-events: none;
     }
 
+    /* Navigation */
     .nav {
       position: sticky;
       top: 0;
@@ -127,9 +140,14 @@
       border-bottom: 1px solid transparent;
     }
     .nav.is-solid {
-      background: rgba(5, 6, 10, 0.72);
-      backdrop-filter: blur(14px);
+      background: rgba(5, 6, 10, 0.78);
+      backdrop-filter: blur(16px);
       border-bottom-color: var(--border);
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
     }
     .nav-mark {
       position: relative;
@@ -158,9 +176,35 @@
     .nav-tnk {
       width: 44px;
       height: 44px;
-      object-fit: cover;
+      object-fit: contain;
+      background: #05060a;
+      padding: 4px;
       border-radius: 11px;
       display: block;
+    }
+    .nav-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
     }
     .nav-links {
       display: flex;
@@ -173,7 +217,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       padding: 0.45rem 0.75rem;
       border-radius: 999px;
@@ -185,28 +229,26 @@
       opacity: 0.85;
     }
     .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.8rem 1.2rem;
+      padding: 0.8rem 1.25rem;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: 1px solid transparent;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
     }
     .btn svg,
     .icon {
       width: 1.05em;
       height: 1.05em;
       flex-shrink: 0;
-    }
-    .tile-icon svg {
-      width: 18px;
-      height: 18px;
-      display: block;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
@@ -215,16 +257,6 @@
       box-shadow: 0 0 0 0 var(--accent-glow);
     }
     .btn-primary:hover { box-shadow: 0 0 28px var(--accent-glow); }
-    /* Nav link color must not override primary button text */
-    .nav-links a.btn,
-    .nav-links a.btn-primary {
-      color: #04120e;
-      font-weight: 700;
-    }
-    .nav-links a.btn-primary:hover {
-      color: #04120e;
-      background: #7dffE3;
-    }
     .btn-ghost {
       border-color: rgba(100, 255, 218, 0.5);
       color: var(--text);
@@ -252,30 +284,21 @@
       background: #2fe574;
       box-shadow: 0 0 28px rgba(37, 211, 102, 0.35);
     }
-    .nav-links a.btn-whatsapp,
-    .nav-links a.btn-whatsapp:hover {
-      color: #06240f;
-    }
-    .hero-actions {
-      gap: 0.65rem;
-    }
 
     .wrap {
       width: min(100% - 2rem, var(--max));
       margin-inline: auto;
     }
 
+    /* Hero Section */
     .hero {
-      min-height: calc(100vh - 90px);
-      display: grid;
-      place-items: center;
-      padding: 2.5rem 0 4rem;
+      padding: 2.5rem 0 3rem;
       text-align: center;
     }
     .hero-logo-frame {
       position: relative;
-      width: min(300px, 78vw);
-      margin: 0 auto 1.5rem;
+      width: min(230px, 65vw);
+      margin: 0 auto 1.35rem;
       padding: 3px;
       border-radius: 26px;
       background: linear-gradient(135deg, #64ffda, #3d7cff, #a855ff, #64ffda);
@@ -306,11 +329,6 @@
       border: none;
       background: #05060a;
     }
-    .nav-tnk {
-      object-fit: contain;
-      background: #05060a;
-      padding: 4px;
-    }
     @property --led-angle {
       syntax: "<angle>";
       initial-value: 0deg;
@@ -340,44 +358,55 @@
     .kicker {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       color: var(--accent);
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(100, 255, 218, 0.07);
+      border: 1px solid rgba(100, 255, 218, 0.24);
       margin-bottom: 1rem;
       opacity: 0;
       animation: fadeUp 0.7s ease 0.2s forwards;
     }
     .kicker::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 6vw, 4.4rem);
-      line-height: 1.05;
+      font-size: clamp(2.35rem, 5.6vw, 4.2rem);
+      line-height: 1.06;
       letter-spacing: -0.03em;
       margin-bottom: 0.85rem;
       opacity: 0;
       animation: fadeUp 0.7s ease 0.3s forwards;
     }
+    .gradient-text {
+      background: linear-gradient(90deg, #f4f7fb 0%, #64ffda 52%, #7aa7ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
     .tagline {
-      max-width: 42rem;
-      margin: 0 auto 1.75rem;
+      max-width: 44rem;
+      margin: 0 auto 1.65rem;
       color: var(--muted);
-      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      font-size: clamp(1rem, 2.1vw, 1.18rem);
       opacity: 0;
       animation: fadeUp 0.7s ease 0.4s forwards;
     }
     .tagline strong { color: var(--text); font-weight: 600; }
     .hero-actions {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.65rem;
       justify-content: center;
       flex-wrap: wrap;
       opacity: 0;
@@ -385,15 +414,86 @@
     }
     .handle {
       display: inline-block;
-      margin-top: 1.25rem;
+      margin-top: 1.1rem;
       color: var(--accent);
-      font-size: 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
       opacity: 0;
       animation: fadeUp 0.7s ease 0.6s forwards;
     }
     .handle:hover { text-decoration: underline; }
 
-    section { padding: 4.5rem 0; }
+    /* Telemetry / KPI Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.65s forwards;
+    }
+    .kpi-card {
+      position: relative;
+      text-align: left;
+      padding: 1.1rem 1.15rem;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 22, 36, 0.82), rgba(10, 13, 22, 0.82));
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+    }
+    .kpi-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(100, 255, 218, 0.25);
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .kpi-spark {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 96px;
+      height: 38px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    /* Sections */
+    section { padding: 4rem 0; }
     .section-head {
       display: flex;
       align-items: end;
@@ -402,49 +502,551 @@
       margin-bottom: 1.75rem;
       flex-wrap: wrap;
     }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
     .section-head h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
       letter-spacing: -0.02em;
     }
-    .section-head p { color: var(--muted); max-width: 32rem; }
+    .section-head p { color: var(--muted); max-width: 34rem; }
 
-    .tiles {
+    /* Bento Grid — Como eu ajudo */
+    .bento-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
+      gap: 1.1rem;
     }
-    .tile {
-      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+    .bento-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.038), rgba(255,255,255,0.012));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.35rem 1.25rem;
-      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      padding: 1.4rem 1.35rem;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
     }
-    .tile:hover {
-      border-color: rgba(100, 255, 218, 0.35);
+    .bento-card:hover {
+      border-color: rgba(100, 255, 218, 0.38);
       transform: translateY(-3px);
-      background: linear-gradient(180deg, rgba(100,255,218,0.06), rgba(255,255,255,0.02));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .tile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
     }
     .tile-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      margin-bottom: 1rem;
       background: var(--accent-soft);
       color: var(--accent);
-      font-family: var(--font-display);
-      font-weight: 700;
+      border: 1px solid rgba(100, 255, 218, 0.24);
     }
-    .tile h3 {
-      font-size: 1.05rem;
+    .tile-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+    .tile-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+    }
+    .bento-card h3 {
+      font-size: 1.15rem;
       margin-bottom: 0.45rem;
       font-family: var(--font-display);
     }
-    .tile p { color: var(--muted); font-size: 0.94rem; }
+    .bento-card p { color: var(--muted); font-size: 0.93rem; }
 
+    /* Micro-visuals inside Bento Cards */
+    .micro-widget {
+      background: rgba(5, 7, 12, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+    }
+    .funnel-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 44px;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+    }
+    .funnel-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .funnel-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+    }
+    .funnel-val {
+      text-align: right;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* BI Mini Chart */
+    .bi-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.4rem;
+      height: 62px;
+      padding-top: 0.35rem;
+    }
+    .bi-bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bi-bar {
+      width: 100%;
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, var(--accent), rgba(61, 124, 255, 0.35));
+      transition: opacity 0.2s ease;
+    }
+    .bi-bar-label {
+      font-size: 0.62rem;
+      color: var(--faint);
+    }
+
+    /* AI / Event Terminal */
+    .terminal-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      line-height: 1.4;
+    }
+    .term-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: var(--muted);
+    }
+    .term-key { color: var(--accent); }
+    .term-ok {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      padding: 0.08rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.66rem;
+    }
+
+    /* Architecture / Data Pipeline Section */
+    .pipeline-box {
+      background: linear-gradient(180deg, rgba(14, 19, 32, 0.85), rgba(8, 11, 19, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .pipeline-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px 220px at 50% 0%, rgba(100, 255, 218, 0.09), transparent 70%);
+      pointer-events: none;
+    }
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      position: relative;
+    }
+    .pipe-step {
+      background: rgba(5, 7, 13, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem 1.1rem;
+      position: relative;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .pipe-step:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .pipe-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+    .pipe-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      margin-bottom: 0.35rem;
+    }
+    .pipe-step p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    .pipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .pipe-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    /* Growth Analytics Dashboard Section */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+    .analytics-bottom {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.1rem;
+    }
+    .chart-card {
+      background: linear-gradient(180deg, rgba(15, 20, 34, 0.86), rgba(9, 12, 20, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem 1.4rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .chart-card:hover {
+      border-color: rgba(100, 255, 218, 0.32);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .chart-title-group h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.2rem;
+    }
+    .chart-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .chart-kpi-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 0.95rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(5, 7, 13, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .chart-mini-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-mini-stat span:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .chart-mini-stat strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .chart-mini-stat strong.up { color: var(--accent); }
+    .chart-mini-stat strong.down { color: #38bdf8; }
+
+    .svg-chart-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-line-anim {
+      stroke-dasharray: 650;
+      stroke-dashoffset: 0;
+      animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawLine {
+      from { stroke-dashoffset: 650; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pulse-node {
+      animation: nodeGlow 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes nodeGlow {
+      0%, 100% { r: 4.5px; opacity: 1; }
+      50% { r: 7px; opacity: 0.65; }
+    }
+
+    /* Full Funnel Conversion Breakdown */
+    .growth-funnel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.62rem;
+    }
+    .gf-stage {
+      background: rgba(5, 7, 13, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 0.68rem 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .gf-stage-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: linear-gradient(90deg, rgba(100, 255, 218, 0.14), rgba(61, 124, 255, 0.06));
+      border-right: 2px solid var(--accent);
+      pointer-events: none;
+    }
+    .gf-stage-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .gf-stage-name {
+      color: var(--text);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .gf-stage-step {
+      color: var(--accent);
+      font-size: 0.66rem;
+      opacity: 0.85;
+    }
+    .gf-stage-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .gf-rate {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .gf-lift {
+      font-size: 0.66rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(100, 255, 218, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(100, 255, 218, 0.25);
+    }
+
+    /* Cohort Retention Heatmap */
+    .cohort-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .cohort-table th {
+      color: var(--faint);
+      font-weight: 500;
+      text-align: center;
+      padding: 0.25rem;
+      font-size: 0.66rem;
+    }
+    .cohort-table th:first-child { text-align: left; }
+    .cohort-table td {
+      text-align: center;
+      padding: 0.48rem 0.3rem;
+      border-radius: 7px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .cohort-table td.cohort-label {
+      text-align: left;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 500;
+      padding-left: 0.2rem;
+    }
+    .c-100 { background: rgba(100, 255, 218, 0.34); color: #fff; border: 1px solid rgba(100, 255, 218, 0.45); }
+    .c-80  { background: rgba(100, 255, 218, 0.24); border: 1px solid rgba(100, 255, 218, 0.3); }
+    .c-65  { background: rgba(61, 124, 255, 0.26); border: 1px solid rgba(61, 124, 255, 0.35); }
+    .c-50  { background: rgba(61, 124, 255, 0.18); border: 1px solid rgba(61, 124, 255, 0.22); }
+    .c-40  { background: rgba(168, 85, 255, 0.2); border: 1px solid rgba(168, 85, 255, 0.28); }
+    .c-empty { background: rgba(255, 255, 255, 0.025); color: var(--faint); }
+
+    /* Attribution & EMQ Donut + Bars */
+    .attr-layout {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 0.4rem;
+    }
+    .donut-wrap {
+      position: relative;
+      width: 135px;
+      height: 135px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+    .donut-center {
+      position: absolute;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .donut-center strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+    .donut-center span {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .channel-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .ch-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .ch-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .ch-name { color: var(--text); }
+    .ch-val { color: var(--accent); font-weight: 600; }
+    .ch-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .ch-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Portfolio Filter Tabs */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(100, 255, 218, 0.35);
+    }
+    .filter-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(100, 255, 218, 0.55);
+      box-shadow: 0 0 16px rgba(100, 255, 218, 0.15);
+    }
+
+    /* Portfolio Grid */
     .portfolio {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -457,7 +1059,7 @@
       padding: 1.2rem 1.2rem 1.1rem;
       border-radius: var(--radius);
       border: 1px solid var(--border);
-      background: rgba(12, 15, 24, 0.75);
+      background: var(--bg-card);
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
       opacity: 0;
       transform: translateY(14px);
@@ -467,9 +1069,12 @@
       transform: none;
       transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
+    .card.is-hidden {
+      display: none;
+    }
     .card:hover {
       border-color: rgba(100, 255, 218, 0.4);
-      box-shadow: 0 10px 40px rgba(0,0,0,0.28);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.32);
       transform: translateY(-2px);
     }
     .card-top {
@@ -485,8 +1090,8 @@
       min-width: 0;
     }
     .card-avatar {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
@@ -504,7 +1109,8 @@
       align-items: center;
       gap: 0.35rem;
       color: var(--accent);
-      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       white-space: nowrap;
       opacity: 0.9;
     }
@@ -515,18 +1121,34 @@
     .card .ig:hover { text-decoration: underline; opacity: 1; }
     .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .pill {
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--muted);
       border: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
+      background: rgba(255,255,255,0.025);
       border-radius: 999px;
-      padding: 0.28rem 0.65rem;
+      padding: 0.25rem 0.65rem;
+    }
+    .pill[data-cat="data"] {
+      color: var(--accent);
+      border-color: rgba(100, 255, 218, 0.28);
+      background: var(--accent-soft);
+    }
+    .pill[data-cat="ai"] {
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 255, 0.32);
+      background: var(--violet-soft);
+    }
+    .pill[data-cat="growth"] {
+      color: #93c5fd;
+      border-color: rgba(61, 124, 255, 0.3);
+      background: var(--blue-soft);
     }
 
     footer {
       border-top: 1px solid var(--border);
       padding: 2.5rem 0 3rem;
-      margin-top: 1rem;
+      margin-top: 1.5rem;
     }
     .footer-grid {
       display: flex;
@@ -554,12 +1176,21 @@
       50% { transform: translate(-46%, 8%) scale(1.08); }
     }
 
-    @media (max-width: 820px) {
-      .tiles { grid-template-columns: 1fr; }
-      .portfolio { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid { grid-template-columns: 1fr; }
+      .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .analytics-grid, .analytics-bottom { grid-template-columns: 1fr; }
     }
-    @media (max-width: 540px) {
-      .hero { min-height: auto; padding-top: 1.5rem; }
+    @media (max-width: 720px) {
+      .portfolio { grid-template-columns: 1fr; }
+      .pipeline-grid { grid-template-columns: 1fr; }
+      .nav-status { display: none; }
+      .attr-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .telemetry-strip { grid-template-columns: 1fr; }
+      .hero { padding-top: 1.5rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -567,7 +1198,7 @@
         transition: none !important;
         scroll-behavior: auto !important;
       }
-      .hero-logo-frame, .hero-logo, .kicker, h1, .tagline, .hero-actions, .handle { opacity: 1; }
+      .hero-logo-frame, .hero-logo, .kicker, h1, .tagline, .hero-actions, .handle, .telemetry-strip { opacity: 1; }
       .hero-logo-frame, .nav-mark, .hero-logo-frame::before { animation: none !important; }
       .card { opacity: 1; transform: none; }
     }
@@ -575,14 +1206,20 @@
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
   <div class="blob" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
-    <a class="nav-mark" href="#top" aria-label="TNK Tech — voltar ao topo">
-      <img class="nav-tnk" src="images/tnk-tech-logo-dark.png" alt="TNK Tech" width="44" height="44">
-    </a>
+    <div class="nav-brand">
+      <a class="nav-mark" href="#top" aria-label="TNK Tech — voltar ao topo">
+        <img class="nav-tnk" src="images/tnk-tech-logo-dark.png" alt="TNK Tech" width="44" height="44">
+      </a>
+      <span class="nav-status"><span class="status-dot"></span> GROWTH &amp; DATA OPS</span>
+    </div>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#como"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="10" rx="3"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M8 18v1"/><path d="M16 18v1"/></svg> Como ajudo</a>
+      <a href="#como"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l3-5 3 3 4-7"/></svg> Pilares</a>
+      <a href="#metricas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg> Growth Charts</a>
+      <a href="#arquitetura"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6"/><path d="M6 9v6"/><path d="M18 9v6"/><path d="M9 18h6"/></svg> Stack &amp; Pipeline</a>
       <a href="#portfolio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 12h18"/></svg> Portfólio</a>
     </nav>
   </header>
@@ -591,14 +1228,14 @@
     <section class="hero wrap">
       <div>
         <div class="hero-logo-frame">
-          <img class="hero-logo" src="images/tnk-tech-logo-dark.png" alt="TNK Tech" width="280" height="280">
+          <img class="hero-logo" src="images/tnk-tech-logo-dark.png" alt="TNK Tech" width="230" height="230">
         </div>
-        <p class="kicker">TNK Tech</p>
-        <h1>Eduardo Tanaka</h1>
+        <p class="kicker">TNK Tech • Growth Engineering &amp; Analytics</p>
+        <h1>Eduardo <span class="gradient-text">Tanaka</span></h1>
         <p class="tagline">
-          Especialista em <strong>performance de marketing</strong>,
-          <strong>business intelligence</strong> e
-          <strong>integrações com inteligência artificial</strong>.
+          Escalo operações digitais unindo <strong>growth marketing de alta performance</strong>,
+          <strong>engenharia de dados &amp; BI</strong> e
+          <strong>automações com inteligência artificial</strong>.
         </p>
         <div class="hero-actions">
           <a class="btn btn-ghost" href="#portfolio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 12h18"/></svg> Ver portfólio</a>
@@ -606,38 +1243,465 @@
           <a class="btn btn-primary" href="https://instagram.com/eduardotanaka1" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Falar no Instagram</a>
         </div>
         <a class="handle" href="https://instagram.com/eduardotanaka1" target="_blank" rel="noopener">@eduardotanaka1</a>
+
+        <!-- Live Telemetry / KPI Strip -->
+        <div class="telemetry-strip" aria-label="Indicadores de operação">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">TRACKING &amp; CAPI</span>
+              <span class="kpi-badge">First-Party</span>
+            </div>
+            <div class="kpi-value">Server-Side</div>
+            <div class="kpi-sub">Meta CAPI, Stape &amp; GTM Server-Side</div>
+            <svg class="kpi-spark" viewBox="0 0 100 40" fill="none"><path d="M2 34 L22 28 L42 30 L60 16 L80 18 L98 6" stroke="#64ffda" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">DATA PIPELINE</span>
+              <span class="kpi-badge">Real-Time</span>
+            </div>
+            <div class="kpi-value">ETL &amp; BI</div>
+            <div class="kpi-sub">Atribuição, LTV, Coortes e ROAS real</div>
+            <svg class="kpi-spark" viewBox="0 0 100 40" fill="none"><path d="M2 32 L25 22 L45 25 L68 12 L98 8" stroke="#3d7cff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">GROWTH SCALE</span>
+              <span class="kpi-badge">High-Ticket</span>
+            </div>
+            <div class="kpi-value">11+ Players</div>
+            <div class="kpi-sub">Lançamentos, perpétuos e imersões</div>
+            <svg class="kpi-spark" viewBox="0 0 100 40" fill="none"><path d="M2 35 L20 30 L40 20 L65 22 L82 10 L98 5" stroke="#64ffda" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">CONVERSATIONAL AI</span>
+              <span class="kpi-badge">WhatsApp API</span>
+            </div>
+            <div class="kpi-value">AI &amp; Flows</div>
+            <div class="kpi-sub">WhatsApp Cloud, Flows e agentes RLHF</div>
+            <svg class="kpi-spark" viewBox="0 0 100 40" fill="none"><path d="M2 30 L28 28 L48 18 L70 14 L98 4" stroke="#a855ff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- Bento Grid: Como eu ajudo -->
     <section class="wrap" id="como">
       <div class="section-head">
-        <h2>Como eu ajudo</h2>
-        <p>Do anúncio ao dado — e do dado à automação com IA.</p>
+        <div>
+          <span class="section-eyebrow">// 01 • PILARES DE ATUAÇÃO</span>
+          <h2>Como eu ajudo</h2>
+        </div>
+        <p>Do clique rastreado no servidor ao dashboard de receita — e do dado bruto à conversão automatizada com IA.</p>
       </div>
-      <div class="tiles">
-        <article class="tile">
-          <div class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l3-5 3 3 4-7"/></svg></div>
-          <h3>Performance</h3>
-          <p>Lançamentos, perpétuos e imersões high-ticket com foco em conversão e escala.</p>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div>
+            <div class="tile-header">
+              <div class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l3-5 3 3 4-7"/></svg></div>
+              <span class="tile-tag">ACQUISITION &amp; CRO</span>
+            </div>
+            <h3>Growth &amp; Performance</h3>
+            <p>Estratégia e escala para lançamentos, perpétuos e imersões high-ticket com otimização orientada por eventos de valor.</p>
+          </div>
+          <div class="micro-widget" aria-hidden="true">
+            <div class="funnel-bars">
+              <div class="funnel-row">
+                <span>Tráfego</span>
+                <div class="funnel-track"><div class="funnel-fill" style="width:100%"></div></div>
+                <span class="funnel-val">100%</span>
+              </div>
+              <div class="funnel-row">
+                <span>Qualificado</span>
+                <div class="funnel-track"><div class="funnel-fill" style="width:68%"></div></div>
+                <span class="funnel-val">68%</span>
+              </div>
+              <div class="funnel-row">
+                <span>Conversão</span>
+                <div class="funnel-track"><div class="funnel-fill" style="width:42%"></div></div>
+                <span class="funnel-val">+ROAS</span>
+              </div>
+            </div>
+          </div>
         </article>
-        <article class="tile">
-          <div class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="4" height="10" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg></div>
-          <h3>Business intelligence</h3>
-          <p>Visão clara de funil, receita e canais — para decidir com números, não feeling.</p>
+
+        <article class="bento-card">
+          <div>
+            <div class="tile-header">
+              <div class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="4" height="10" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg></div>
+              <span class="tile-tag">DATA &amp; ANALYTICS</span>
+            </div>
+            <h3>Data Analysis &amp; BI</h3>
+            <p>Pipelines ETL, modelagem de funil, atribuição multi-canal e dashboards executivos para decidir com margem e previsibilidade.</p>
+          </div>
+          <div class="micro-widget" aria-hidden="true">
+            <div class="bi-chart">
+              <div class="bi-bar-group"><div class="bi-bar" style="height:35%"></div><span class="bi-bar-label">Q1</span></div>
+              <div class="bi-bar-group"><div class="bi-bar" style="height:52%"></div><span class="bi-bar-label">Q2</span></div>
+              <div class="bi-bar-group"><div class="bi-bar" style="height:68%"></div><span class="bi-bar-label">Q3</span></div>
+              <div class="bi-bar-group"><div class="bi-bar" style="height:84%"></div><span class="bi-bar-label">Q4</span></div>
+              <div class="bi-bar-group"><div class="bi-bar" style="height:100%"></div><span class="bi-bar-label">LTV</span></div>
+            </div>
+          </div>
         </article>
-        <article class="tile">
-          <div class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="10" rx="3"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M8 18v1"/><path d="M16 18v1"/></svg></div>
-          <h3>Integrações com IA</h3>
-          <p>Conecto ferramentas, dados e automações para o marketing trabalhar mais rápido.</p>
+
+        <article class="bento-card">
+          <div>
+            <div class="tile-header">
+              <div class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="10" rx="3"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M8 18v1"/><path d="M16 18v1"/></svg></div>
+              <span class="tile-tag">AI &amp; AUTOMATION</span>
+            </div>
+            <h3>Integrações &amp; IA</h3>
+            <p>Arquitetura com WhatsApp Cloud API, WhatsApp Flows, agentes com RLHF e webhooks conectando CRM, checkout e mídia paga.</p>
+          </div>
+          <div class="micro-widget" aria-hidden="true">
+            <div class="terminal-lines">
+              <div class="term-line"><span class="term-key">POST /capi/purchase</span><span class="term-ok">EMQ 9.4</span></div>
+              <div class="term-line"><span>wa_flow.completed</span><span class="term-ok">200 OK</span></div>
+              <div class="term-line"><span>etl.warehouse.sync</span><span class="term-ok">ACTIVE</span></div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
+    <!-- Visual Growth Marketing & Analytics Charts -->
+    <section class="wrap" id="metricas">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">// 02 • GROWTH ANALYTICS &amp; PERFORMANCE</span>
+          <h2>Engenharia de crescimento em gráficos</h2>
+        </div>
+        <p>Como a combinação de rastreamento server-side, otimização de funil e automação via IA impacta ROAS, CAC e LTV ao longo da escala.</p>
+      </div>
+
+      <!-- Top Row: Main Growth Curve + Full-Funnel Velocity -->
+      <div class="analytics-grid">
+        <!-- Chart 1: ROAS & Revenue Scaling vs CAC Reduction -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Curva de Escala: Receita &amp; ROAS vs. CAC</h3>
+              <p class="chart-subtitle">Impacto após ativação de Server-Side CAPI + qualificação por IA</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#64ffda;box-shadow:0 0 8px #64ffda"></span> Receita / ROAS</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#3d7cff"></span> Tráfego Qualificado</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#a855ff"></span> CAC (Custo de Aquisição)</span>
+            </div>
+          </div>
+
+          <div class="chart-kpi-row">
+            <div class="chart-mini-stat">
+              <span>ROAS Médio</span>
+              <strong class="up">+42% lift</strong>
+            </div>
+            <div class="chart-mini-stat">
+              <span>Redução de CAC</span>
+              <strong class="down">-28% custo</strong>
+            </div>
+            <div class="chart-mini-stat">
+              <span>Sinal Recuperado</span>
+              <strong class="up">+31% eventos</strong>
+            </div>
+            <div class="chart-mini-stat">
+              <span>Janela de Atribuição</span>
+              <strong>Full-Funnel ETL</strong>
+            </div>
+          </div>
+
+          <div class="svg-chart-wrap">
+            <svg class="svg-chart" viewBox="0 0 560 215" fill="none" role="img" aria-label="Gráfico de crescimento de Receita e ROAS com redução de CAC">
+              <defs>
+                <linearGradient id="gradRoas" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64ffda" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#64ffda" stop-opacity="0.0"/>
+                </linearGradient>
+                <linearGradient id="gradTraffic" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3d7cff" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#3d7cff" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Horizontal Grid Lines -->
+              <line x1="40" y1="25" x2="540" y2="25" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              <line x1="40" y1="68" x2="540" y2="68" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              <line x1="40" y1="111" x2="540" y2="111" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              <line x1="40" y1="154" x2="540" y2="154" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              <line x1="40" y1="185" x2="540" y2="185" stroke="rgba(255,255,255,0.12)"/>
+
+              <!-- Y-Axis Labels -->
+              <text x="8" y="29" fill="rgba(244,247,251,0.4)" font-family="JetBrains Mono, monospace" font-size="10">5.0x</text>
+              <text x="8" y="72" fill="rgba(244,247,251,0.4)" font-family="JetBrains Mono, monospace" font-size="10">3.8x</text>
+              <text x="8" y="115" fill="rgba(244,247,251,0.4)" font-family="JetBrains Mono, monospace" font-size="10">2.5x</text>
+              <text x="8" y="158" fill="rgba(244,247,251,0.4)" font-family="JetBrains Mono, monospace" font-size="10">1.2x</text>
+
+              <!-- X-Axis Labels -->
+              <text x="45" y="204" fill="rgba(244,247,251,0.45)" font-family="JetBrains Mono, monospace" font-size="10">M1 • Setup</text>
+              <text x="148" y="204" fill="rgba(244,247,251,0.45)" font-family="JetBrains Mono, monospace" font-size="10">M2 • CAPI</text>
+              <text x="248" y="204" fill="rgba(244,247,251,0.45)" font-family="JetBrains Mono, monospace" font-size="10">M3 • ETL/BI</text>
+              <text x="352" y="204" fill="rgba(244,247,251,0.45)" font-family="JetBrains Mono, monospace" font-size="10">M4 • IA Flows</text>
+              <text x="468" y="204" fill="#64ffda" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">M5 • Escala</text>
+
+              <!-- Qualified Traffic Area & Line (Blue) -->
+              <path d="M50 158 C120 148, 175 130, 235 112 C295 95, 360 76, 425 58 C465 48, 500 42, 530 36 L530 185 L50 185 Z" fill="url(#gradTraffic)"/>
+              <path class="chart-line-anim" d="M50 158 C120 148, 175 130, 235 112 C295 95, 360 76, 425 58 C465 48, 500 42, 530 36" stroke="#3d7cff" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Revenue / ROAS Area & Line (Cyan) -->
+              <path d="M50 165 C115 155, 170 132, 235 102 C300 72, 360 52, 425 32 C465 21, 500 17, 530 14 L530 185 L50 185 Z" fill="url(#gradRoas)"/>
+              <path class="chart-line-anim" d="M50 165 C115 155, 170 132, 235 102 C300 72, 360 52, 425 32 C465 21, 500 17, 530 14" stroke="#64ffda" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- CAC Reduction Dashed Curve (Violet) -->
+              <path class="chart-line-anim" d="M50 74 C125 82, 185 98, 250 118 C320 136, 410 148, 530 156" stroke="#a855ff" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+              <!-- Milestone Annotation Vertical Line -->
+              <line x1="235" y1="22" x2="235" y2="185" stroke="rgba(100,255,218,0.28)" stroke-dasharray="2 3"/>
+              <rect x="182" y="22" width="108" height="20" rx="5" fill="rgba(12,16,26,0.92)" stroke="rgba(100,255,218,0.4)"/>
+              <text x="236" y="35" text-anchor="middle" fill="#64ffda" font-family="JetBrains Mono, monospace" font-size="9.5">CAPI + First-Party</text>
+
+              <!-- Data Nodes on Revenue Line -->
+              <circle cx="50" cy="165" r="4" fill="#05060a" stroke="#64ffda" stroke-width="2.2"/>
+              <circle cx="160" cy="136" r="4" fill="#05060a" stroke="#64ffda" stroke-width="2.2"/>
+              <circle cx="235" cy="102" r="4.5" fill="#05060a" stroke="#64ffda" stroke-width="2.5"/>
+              <circle cx="355" cy="54" r="4.5" fill="#05060a" stroke="#64ffda" stroke-width="2.5"/>
+              <circle class="pulse-node" cx="530" cy="14" r="5" fill="#64ffda"/>
+
+              <!-- Final Value Badge -->
+              <rect x="458" y="24" width="76" height="22" rx="6" fill="rgba(100,255,218,0.15)" stroke="rgba(100,255,218,0.5)"/>
+              <text x="496" y="38" text-anchor="middle" fill="#64ffda" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ROAS 4.8x</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Chart 2: Full-Funnel Growth Conversion Velocity -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Funil de Conversão &amp; CRO</h3>
+              <p class="chart-subtitle">Otimização contínua em cada etapa da jornada</p>
+            </div>
+            <span class="tile-tag">FULL-FUNNEL</span>
+          </div>
+
+          <div class="growth-funnel">
+            <div class="gf-stage">
+              <div class="gf-stage-bar" style="width:100%"></div>
+              <div class="gf-stage-top">
+                <span class="gf-stage-name"><span class="gf-stage-step">01</span> Tráfego &amp; Impressões Qualificadas</span>
+                <span class="gf-stage-metrics"><span class="gf-rate">100%</span><span class="gf-lift">UTM + CAPI</span></span>
+              </div>
+            </div>
+            <div class="gf-stage">
+              <div class="gf-stage-bar" style="width:78%"></div>
+              <div class="gf-stage-top">
+                <span class="gf-stage-name"><span class="gf-stage-step">02</span> Landing Page / Captura High-Speed</span>
+                <span class="gf-stage-metrics"><span class="gf-rate">78%</span><span class="gf-lift">+19% CRO</span></span>
+              </div>
+            </div>
+            <div class="gf-stage">
+              <div class="gf-stage-bar" style="width:58%"></div>
+              <div class="gf-stage-top">
+                <span class="gf-stage-name"><span class="gf-stage-step">03</span> Lead Qualificado (WhatsApp Flows)</span>
+                <span class="gf-stage-metrics"><span class="gf-rate">58%</span><span class="gf-lift">+34% MQL</span></span>
+              </div>
+            </div>
+            <div class="gf-stage">
+              <div class="gf-stage-bar" style="width:41%"></div>
+              <div class="gf-stage-top">
+                <span class="gf-stage-name"><span class="gf-stage-step">04</span> Atendimento &amp; Follow-up IA RLHF</span>
+                <span class="gf-stage-metrics"><span class="gf-rate">41%</span><span class="gf-lift">&lt; 5s SLA</span></span>
+              </div>
+            </div>
+            <div class="gf-stage">
+              <div class="gf-stage-bar" style="width:27%"></div>
+              <div class="gf-stage-top">
+                <span class="gf-stage-name"><span class="gf-stage-step">05</span> Checkout / Imersão High-Ticket &amp; LTV</span>
+                <span class="gf-stage-metrics"><span class="gf-rate">27%</span><span class="gf-lift">+42% ROAS</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Row: Cohort Retention Matrix + Attribution & Signal Quality -->
+      <div class="analytics-bottom">
+        <!-- Chart 3: Cohort Retention & LTV Expansion Matrix -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Análise de Coorte &amp; Expansão de LTV</h3>
+              <p class="chart-subtitle">Retenção e recompra mensal rastreada via pipeline ETL</p>
+            </div>
+            <span class="tile-tag">COHORT ANALYSIS</span>
+          </div>
+
+          <table class="cohort-table" aria-label="Matriz de retenção por coorte">
+            <thead>
+              <tr>
+                <th>Coorte</th>
+                <th>Mês 0</th>
+                <th>Mês 1</th>
+                <th>Mês 2</th>
+                <th>Mês 3</th>
+                <th>LTV Lift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cohort-label">Q1 • Base</td>
+                <td class="c-100">100%</td>
+                <td class="c-50">48%</td>
+                <td class="c-40">39%</td>
+                <td class="c-40">35%</td>
+                <td class="c-65">1.4x</td>
+              </tr>
+              <tr>
+                <td class="cohort-label">Q2 • +CRM</td>
+                <td class="c-100">100%</td>
+                <td class="c-65">62%</td>
+                <td class="c-50">51%</td>
+                <td class="c-50">46%</td>
+                <td class="c-80">1.9x</td>
+              </tr>
+              <tr>
+                <td class="cohort-label">Q3 • +WA Flows</td>
+                <td class="c-100">100%</td>
+                <td class="c-80">74%</td>
+                <td class="c-65">66%</td>
+                <td class="c-65">59%</td>
+                <td class="c-100">2.6x</td>
+              </tr>
+              <tr>
+                <td class="cohort-label">Q4 • +IA RLHF</td>
+                <td class="c-100">100%</td>
+                <td class="c-100">86%</td>
+                <td class="c-80">79%</td>
+                <td class="c-80">73%</td>
+                <td class="c-100">3.4x</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Chart 4: Signal Quality (EMQ) & Multi-Touch Attribution -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Qualidade de Sinal &amp; Atribuição</h3>
+              <p class="chart-subtitle">Event Match Quality (Meta CAPI) e contribuição por canal</p>
+            </div>
+            <span class="tile-tag">SERVER-SIDE EMQ</span>
+          </div>
+
+          <div class="attr-layout">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 120 120" width="135" height="135" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="11"/>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#3d7cff" stroke-width="11" stroke-dasharray="301.6" stroke-dashoffset="75" transform="rotate(-90 60 60)" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#64ffda" stroke-width="11" stroke-dasharray="301.6" stroke-dashoffset="115" transform="rotate(-90 60 60)" stroke-linecap="round"/>
+              </svg>
+              <div class="donut-center">
+                <strong>9.4/10</strong>
+                <span>Meta EMQ</span>
+              </div>
+            </div>
+
+            <div class="channel-bars">
+              <div class="ch-row">
+                <div class="ch-meta"><span class="ch-name">Meta Ads + Server-Side CAPI</span><span class="ch-val">96% Match</span></div>
+                <div class="ch-track"><div class="ch-fill" style="width:96%;background:linear-gradient(90deg,#64ffda,#3d7cff)"></div></div>
+              </div>
+              <div class="ch-row">
+                <div class="ch-meta"><span class="ch-name">WhatsApp Cloud &amp; Flows Conversion</span><span class="ch-val">88% Conv.</span></div>
+                <div class="ch-track"><div class="ch-fill" style="width:88%;background:linear-gradient(90deg,#a855ff,#64ffda)"></div></div>
+              </div>
+              <div class="ch-row">
+                <div class="ch-meta"><span class="ch-name">Google Ads &amp; First-Party GTM</span><span class="ch-val">92% Match</span></div>
+                <div class="ch-track"><div class="ch-fill" style="width:92%;background:linear-gradient(90deg,#3d7cff,#64ffda)"></div></div>
+              </div>
+              <div class="ch-row">
+                <div class="ch-meta"><span class="ch-name">CRM / Offline Events Deduplication</span><span class="ch-val">100% Sync</span></div>
+                <div class="ch-track"><div class="ch-fill" style="width:100%;background:#64ffda"></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Data & Growth Architecture Pipeline -->
+    <section class="wrap" id="arquitetura">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">// 03 • ARQUITETURA DE DADOS &amp; GROWTH</span>
+          <h2>Do clique à atribuição de receita</h2>
+        </div>
+        <p>Infraestrutura completa para eliminar perda de sinal nos algoritmos de mídia e transformar dados primários em lucro.</p>
+      </div>
+      <div class="pipeline-box">
+        <div class="pipeline-grid">
+          <div class="pipe-step">
+            <span class="pipe-num">01 // AQUISIÇÃO</span>
+            <h3>Mídia &amp; Tráfego</h3>
+            <p>Captação em escala para lançamentos, perpétuos e funis high-ticket.</p>
+            <div class="pipe-tags">
+              <span class="pipe-tag">Meta Ads</span>
+              <span class="pipe-tag">Google Ads</span>
+              <span class="pipe-tag">UTM Governance</span>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">02 // COLETA FIRST-PARTY</span>
+            <h3>Server-Side Tracking</h3>
+            <p>Rastreamento resiliente com deduplicação e enriquecimento de external_id.</p>
+            <div class="pipe-tags">
+              <span class="pipe-tag">GTM Server-Side</span>
+              <span class="pipe-tag">Stape</span>
+              <span class="pipe-tag">Meta CAPI</span>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">03 // DATA &amp; BI</span>
+            <h3>ETL &amp; Inteligência</h3>
+            <p>Consolidação de CRM, gateway de pagamento e mídia em camada analítica.</p>
+            <div class="pipe-tags">
+              <span class="pipe-tag">ETL Pipelines</span>
+              <span class="pipe-tag">SQL / Warehouse</span>
+              <span class="pipe-tag">Cohort &amp; LTV</span>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">04 // ATIVAÇÃO &amp; IA</span>
+            <h3>Automação &amp; Conversão</h3>
+            <p>Qualificação, agendamento e recuperação de vendas em tempo real.</p>
+            <div class="pipe-tags">
+              <span class="pipe-tag">WhatsApp Cloud</span>
+              <span class="pipe-tag">WhatsApp Flows</span>
+              <span class="pipe-tag">IA RLHF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section with Category Filters -->
     <section class="wrap" id="portfolio">
       <div class="section-head">
-        <h2>Portfólio</h2>
-        <p>Marcas e operações com quem já construí resultado.</p>
+        <div>
+          <span class="section-eyebrow">// 04 • TRACK RECORD</span>
+          <h2>Portfólio</h2>
+        </div>
+        <p>Marcas, experts e operações onde implementei growth, engenharia de dados e automação.</p>
       </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar portfólio por especialidade">
+        <button type="button" class="filter-btn is-active" data-filter="all">Todos (11)</button>
+        <button type="button" class="filter-btn" data-filter="growth">Growth &amp; Lançamentos</button>
+        <button type="button" class="filter-btn" data-filter="high-ticket">Imersão High-Ticket</button>
+        <button type="button" class="filter-btn" data-filter="data-ai">Data Pipeline, WhatsApp &amp; IA</button>
+      </div>
+
       <div class="portfolio" id="portfolio-grid"></div>
     </section>
   </main>
@@ -645,7 +1709,7 @@
   <footer>
     <div class="wrap footer-grid">
       <div>
-        <p class="footer-copy">© <span id="year"></span> Eduardo Tanaka</p>
+        <p class="footer-copy">© <span id="year"></span> Eduardo Tanaka • Growth Marketing &amp; Data Analytics</p>
       </div>
       <div class="partners">
         <img src="images/Meta_Business_Partners_two_line_lockup_negative_primary_RGB.svg" alt="Meta Business Partner" width="130" height="50" loading="lazy">
@@ -658,31 +1722,38 @@
 
   <script>
     const clients = [
-      { name: "Avivmed", services: ["App", "Teleconsulta", "WhatsApp Cloud", "WhatsApp Flows", "ETL data pipeline"], handle: "aviv.med" },
-      { name: "Avivmed Nutri", services: ["App", "Teleconsulta", "IA RHLF", "WhatsApp Cloud", "WhatsApp Flows", "ETL data pipeline"], handle: "aviv.med" },
-      { name: "Natalia Beauty", services: ["Lançamentos", "Perpétuos", "Imersão High-Ticket"], handle: "nataliabeauty" },
-      { name: "Pablo Marçal", services: ["Lançamentos", "Perpétuo", "Imersão High-Ticket"], handle: "pablomarcal1" },
-      { name: "Renato Cariani", services: ["Lançamentos", "Perpétuo"], handle: "renato_cariani" },
-      { name: "Marcos Paulo", services: ["Lançamentos", "Imersão High-Ticket"], handle: "eusoumarcospaulo" },
-      { name: "Kaká Diniz", services: ["Lançamentos", "Perpétuo"], handle: "kakadiniz" },
-      { name: "Igor Alves", services: ["Imersão High-Ticket"], handle: "igoorcostalves" },
-      { name: "Loovi", services: ["Lançamentos"], handle: "loovi" },
-      { name: "Doutora Elisiane", services: ["Lançamentos"], handle: "doutoraelisiane" },
-      { name: "Kenia Gama", services: ["Lançamento"], handle: "keniagama" },
+      { name: "Avivmed", services: ["App", "Teleconsulta", "WhatsApp Cloud", "WhatsApp Flows", "ETL data pipeline"], handle: "aviv.med", tags: ["data-ai"] },
+      { name: "Avivmed Nutri", services: ["App", "Teleconsulta", "IA RHLF", "WhatsApp Cloud", "WhatsApp Flows", "ETL data pipeline"], handle: "aviv.med", tags: ["data-ai"] },
+      { name: "Natalia Beauty", services: ["Lançamentos", "Perpétuos", "Imersão High-Ticket"], handle: "nataliabeauty", tags: ["growth", "high-ticket"] },
+      { name: "Pablo Marçal", services: ["Lançamentos", "Perpétuo", "Imersão High-Ticket"], handle: "pablomarcal1", tags: ["growth", "high-ticket"] },
+      { name: "Renato Cariani", services: ["Lançamentos", "Perpétuo"], handle: "renato_cariani", tags: ["growth"] },
+      { name: "Marcos Paulo", services: ["Lançamentos", "Imersão High-Ticket"], handle: "eusoumarcospaulo", tags: ["growth", "high-ticket"] },
+      { name: "Kaká Diniz", services: ["Lançamentos", "Perpétuo"], handle: "kakadiniz", tags: ["growth"] },
+      { name: "Igor Alves", services: ["Imersão High-Ticket"], handle: "igoorcostalves", tags: ["high-ticket"] },
+      { name: "Loovi", services: ["Lançamentos"], handle: "loovi", tags: ["growth"] },
+      { name: "Doutora Elisiane", services: ["Lançamentos"], handle: "doutoraelisiane", tags: ["growth"] },
+      { name: "Kenia Gama", services: ["Lançamento"], handle: "keniagama", tags: ["growth"] },
     ];
+
+    const classifyPill = (service) => {
+      const s = service.toLowerCase();
+      if (s.includes("etl") || s.includes("data")) return "data";
+      if (s.includes("ia") || s.includes("whatsapp") || s.includes("app") || s.includes("teleconsulta")) return "ai";
+      return "growth";
+    };
 
     const grid = document.getElementById("portfolio-grid");
     const igIcon = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
     grid.innerHTML = clients.map((c) => `
-      <article class="card">
+      <article class="card" data-tags="${c.tags.join(",")}">
         <div class="card-top">
           <div class="card-identity">
-            <img class="card-avatar" src="images/portfolio/${c.handle}.jpg" alt="" width="36" height="36" loading="lazy" decoding="async">
+            <img class="card-avatar" src="images/portfolio/${c.handle}.jpg" alt="" width="38" height="38" loading="lazy" decoding="async">
             <h3>${c.name}</h3>
           </div>
           <a class="ig" href="https://instagram.com/${c.handle}" target="_blank" rel="noopener">${igIcon} @${c.handle}</a>
         </div>
-        <div class="pills">${c.services.map((s) => `<span class="pill">${s}</span>`).join("")}</div>
+        <div class="pills">${c.services.map((s) => `<span class="pill" data-cat="${classifyPill(s)}">${s}</span>`).join("")}</div>
       </article>
     `).join("");
 
@@ -709,6 +1780,22 @@
     } else {
       cards.forEach((card) => card.classList.add("is-in"));
     }
+
+    // Filter buttons
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const filter = btn.getAttribute("data-filter");
+        cards.forEach((card) => {
+          const tags = (card.getAttribute("data-tags") || "").split(",");
+          const match = filter === "all" || tags.includes(filter);
+          card.classList.toggle("is-hidden", !match);
+          if (match) card.classList.add("is-in");
+        });
+      });
+    });
   </script>
 </body>
 </html>
