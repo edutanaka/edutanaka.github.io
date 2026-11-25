@@ -523,95 +523,6 @@
       padding: 0.28rem 0.65rem;
     }
 
-    .ig-feed {
-      margin-top: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    .ig-carousel-wrap {
-      position: relative;
-    }
-    .ig-carousel {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(280px, 1fr);
-      gap: 1rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding: 0.25rem 0.1rem 0.85rem;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(100, 255, 218, 0.35) transparent;
-    }
-    @media (min-width: 980px) {
-      .ig-carousel {
-        grid-auto-columns: calc((100% - 2rem) / 3);
-      }
-    }
-    .ig-carousel::-webkit-scrollbar { height: 6px; }
-    .ig-carousel::-webkit-scrollbar-thumb {
-      background: rgba(100, 255, 218, 0.35);
-      border-radius: 999px;
-    }
-    .ig-slide {
-      scroll-snap-align: start;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: rgba(12, 15, 24, 0.75);
-      overflow: hidden;
-      height: 520px;
-      position: relative;
-    }
-    .ig-slide instagram-post,
-    .ig-slide iframe,
-    .ig-slide > * {
-      display: block;
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 100% !important;
-      border: 0 !important;
-    }
-    .ig-slide {
-      /* clip nested Instagram chrome scrollbars */
-      overflow: hidden;
-    }
-    .ig-slide:not(.is-ready)::before {
-      content: "Carregando post…";
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      color: var(--faint);
-      font-size: 0.9rem;
-      background: rgba(12, 15, 24, 0.9);
-      z-index: 1;
-    }
-    .ig-slide.is-ready::before { display: none; }
-    .ig-carousel-nav {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-    .ig-nav-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid rgba(100, 255, 218, 0.4);
-      background: rgba(100, 255, 218, 0.08);
-      color: var(--accent);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-    .ig-nav-btn:hover {
-      background: rgba(100, 255, 218, 0.16);
-      border-color: rgba(100, 255, 218, 0.75);
-      transform: translateY(-1px);
-    }
-    .ig-nav-btn svg { width: 18px; height: 18px; }
-
     footer {
       border-top: 1px solid var(--border);
       padding: 2.5rem 0 3rem;
@@ -729,28 +640,6 @@
       </div>
       <div class="portfolio" id="portfolio-grid"></div>
     </section>
-
-    <section class="wrap ig-feed" id="instagram">
-      <div class="section-head">
-        <h2>Instagram</h2>
-        <p>Últimos posts de <a href="https://instagram.com/eduardotanaka1" target="_blank" rel="noopener" style="color:var(--accent)">@eduardotanaka1</a>.</p>
-      </div>
-      <div class="ig-carousel-wrap">
-        <div class="ig-carousel-nav">
-          <button type="button" class="ig-nav-btn" id="ig-prev" aria-label="Anterior">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button type="button" class="ig-nav-btn" id="ig-next" aria-label="Próximo">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-        </div>
-        <div class="ig-carousel" id="ig-carousel">
-          <div class="ig-slide" data-post-url="https://www.instagram.com/p/C-du2EtOXl2/"></div>
-          <div class="ig-slide" data-post-url="https://www.instagram.com/p/C0eVc1QOzir/"></div>
-          <div class="ig-slide" data-post-url="https://www.instagram.com/reel/C1i0P2utHJ_/"></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -819,44 +708,6 @@
       cards.forEach((card) => io.observe(card));
     } else {
       cards.forEach((card) => card.classList.add("is-in"));
-    }
-
-    const igCarousel = document.getElementById("ig-carousel");
-    const igPrev = document.getElementById("ig-prev");
-    const igNext = document.getElementById("ig-next");
-    const scrollIg = (dir) => {
-      if (!igCarousel) return;
-      const slide = igCarousel.querySelector(".ig-slide");
-      const amount = slide ? slide.getBoundingClientRect().width + 16 : 320;
-      igCarousel.scrollBy({ left: dir * amount, behavior: "smooth" });
-    };
-    if (igPrev) igPrev.addEventListener("click", () => scrollIg(-1));
-    if (igNext) igNext.addEventListener("click", () => scrollIg(1));
-
-    const mountIgEmbeds = () => {
-      if (!igCarousel || igCarousel.dataset.mounted === "1") return;
-      igCarousel.dataset.mounted = "1";
-      igCarousel.querySelectorAll(".ig-slide[data-post-url]").forEach((slide) => {
-        const url = slide.getAttribute("data-post-url");
-        if (!url || slide.querySelector("instagram-post")) return;
-        const el = document.createElement("instagram-post");
-        el.setAttribute("post-url", url);
-        el.setAttribute("captions", "false");
-        slide.appendChild(el);
-        slide.classList.add("is-ready");
-      });
-    };
-    const igSection = document.getElementById("instagram");
-    if (igSection && "IntersectionObserver" in window) {
-      const igIo = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          mountIgEmbeds();
-          igIo.disconnect();
-        }
-      }, { rootMargin: "200px 0px" });
-      igIo.observe(igSection);
-    } else {
-      mountIgEmbeds();
     }
   </script>
 </body>
