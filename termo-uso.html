@@ -6,34 +6,69 @@
   <title>Termos de Uso — Eduardo Tanaka</title>
   <meta name="description" content="Termos de uso do site edutanaka.me.">
   <link rel="canonical" href="https://edutanaka.me/termo-uso.html">
-  <meta name="theme-color" content="#05060a">
+  <meta name="theme-color" content="#fdfdfd">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/site.css">
   <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.6;
-      background: #05060a;
-      color: #f4f7fb;
-    }
-    main {
+    .legal {
       max-width: 720px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
+      padding: 2.5rem var(--gutter) 4.5rem;
     }
-    a { color: #64ffda; }
-    h1 { font-size: 1.75rem; margin: 0 0 1rem; }
-    h2 { font-size: 1.15rem; margin: 2rem 0 0.75rem; }
-    p, li { color: rgba(244, 247, 251, 0.82); }
-    .meta { color: rgba(244, 247, 251, 0.5); font-size: 0.9rem; }
+    .legal-brand {
+      display: block;
+      width: min(160px, 48vw);
+      margin: 0 0 1.5rem;
+    }
+    .legal-brand img { width: 100%; height: auto; display: block; }
+    .legal h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin: 0 0 0.75rem;
+      animation: none;
+      opacity: 1;
+    }
+    .legal h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 2rem 0 0.75rem;
+      color: var(--text);
+    }
+    .legal p, .legal li { color: var(--text-strong); font-size: 1rem; line-height: 1.55; }
+    .legal .meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .legal .back {
+      display: inline-flex;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--label);
+      margin-bottom: 1.5rem;
+    }
+    .legal a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
-  <main>
-    <p><a href="/">← Voltar ao site</a></p>
+  <div class="bg" aria-hidden="true"></div>
+  <main class="legal">
+    <a class="back" href="/">← Voltar ao site</a>
+    <a class="legal-brand" href="/" aria-label="TNK Tech">
+      <img src="/images/logo-tnk.svg" alt="TNK" width="160" height="56">
+    </a>
     <h1>Termos de Uso</h1>
-    <p class="meta">Atualizados em dezembro de 2026. Site: <a href="https://edutanaka.me">edutanaka.me</a>.</p>
+    <p class="meta">Atualizados em dezembro de 2026 · <a href="https://edutanaka.me">edutanaka.me</a></p>
 
     <h2>1. Aceitação</h2>
     <p>Ao acessar o site Eduardo Tanaka / TNK Tech, você concorda com estes termos e com a <a href="/politica-privacidade.html">Política de Privacidade</a>. Se não concordar, não utilize o site.</p>
