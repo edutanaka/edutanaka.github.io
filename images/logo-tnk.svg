@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 116" role="img" aria-label="TNK">
   <rect x="8" y="8" width="90" height="24" fill="#1b1b1b"/>
   <rect x="41" y="8" width="24" height="100" fill="#1b1b1b"/>
-  <path d="M116 8 H140 V69.83 L190 8 H214 V108 H190 V46.17 L140 108 H116 Z" fill="#1b1b1b"/>
+  <path d="M116 8 H140 L190 69.83 V8 H214 V108 H190 L140 46.17 V108 H116 Z" fill="#1b1b1b"/>
   <rect x="248" y="8" width="24" height="100" fill="#1b1b1b"/>
-  <path d="M277.19,69.23 L326.73,29.35 L311.67,10.65 L262.14,50.53 Z" fill="#1b1b1b"/>
-  <path d="M262.14,65.47 L311.67,105.35 L326.73,86.65 L277.19,46.77 Z" fill="#1b1b1b"/>
+  <path d="M274.75,71.13 L327.38,29.4 L312.46,10.6 L259.84,52.33 Z" fill="#1b1b1b"/>
+  <path d="M259.84,63.67 L312.46,105.4 L327.38,86.6 L274.75,44.87 Z" fill="#1b1b1b"/>
   <circle cx="231" cy="58" r="7" fill="#0aabb8"/>
 </svg>
