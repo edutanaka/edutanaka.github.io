@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Staging / lab paths — keep out of search indexes
+Disallow: /test.html
+Disallow: /texto.html
+Disallow: /ed-preview.html
+Disallow: /form-response.html
+Disallow: /whatsapp/
+
+Sitemap: https://edutanaka.me/sitemap.xml
