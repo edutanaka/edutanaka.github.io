@@ -7,6 +7,5 @@ Disallow: /texto.html
 Disallow: /ed-preview.html
 Disallow: /form-response.html
 Disallow: /whatsapp/
-Disallow: /chatwoot/
 
 Sitemap: https://edutanaka.me/sitemap.xml

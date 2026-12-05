@@ -18,7 +18,6 @@ Each directory/page is independent:
 - **`politica-privacidade.html` / `termo-uso.html`** — Legal pages in Portuguese.
 - **`robots.txt` / `sitemap.xml`** — Crawl rules and indexable URLs.
 - **`whatsapp/`** — Meta WhatsApp Embedded Signup lab page (noindex; not part of the public marketing funnel).
-- **`chatwoot/`** — Chatwoot dashboard app stub (noindex).
 
 ## Analytics & Integrations (production)
 
