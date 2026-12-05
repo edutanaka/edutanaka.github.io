@@ -19,6 +19,7 @@
   <meta name="twitter:title" content="Eduardo Tanaka — Growth Marketing & Data Analytics">
   <meta name="twitter:description" content="Growth Marketing, Engenharia de Dados, Server-Side Tracking, Business Intelligence e Integrações com Inteligência Artificial.">
   <meta name="twitter:image" content="https://edutanaka.me/images/og-cover.jpg">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -37,11 +38,15 @@
           "https://instagram.com/eduardotanaka1",
           "https://wa.me/12086469930"
         ],
-        "worksFor": {
-          "@type": "Organization",
-          "name": "TNK Tech",
-          "url": "https://edutanaka.me/"
-        }
+        "worksFor": { "@id": "https://edutanaka.me/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://edutanaka.me/#org",
+        "name": "TNK Tech",
+        "url": "https://edutanaka.me/",
+        "logo": "https://edutanaka.me/images/logo-tnk.svg",
+        "image": "https://edutanaka.me/images/og-cover.jpg"
       },
       {
         "@type": "ProfessionalService",
@@ -49,6 +54,7 @@
         "name": "TNK Tech — Growth Marketing & Data Analytics",
         "url": "https://edutanaka.me/",
         "image": "https://edutanaka.me/images/og-cover.jpg",
+        "logo": "https://edutanaka.me/images/logo-tnk.svg",
         "description": "Consultoria em growth marketing, engenharia de dados, server-side tracking, business intelligence e integrações com inteligência artificial.",
         "provider": { "@id": "https://edutanaka.me/#person" },
         "areaServed": "BR",
@@ -108,10 +114,7 @@
   <header class="nav" id="nav">
     <div class="nav-brand">
       <a class="nav-mark" href="#top" aria-label="TNK Tech — voltar ao topo">
-        <picture>
-          <source type="image/webp" srcset="images/tnk-tech-logo-88.webp">
-          <img class="nav-tnk" src="images/tnk-tech-logo-88.png" alt="TNK Tech" width="88" height="49" decoding="async">
-        </picture>
+        <img class="nav-tnk" src="images/favicon.svg" alt="TNK" width="48" height="48" decoding="async">
       </a>
       <span class="nav-status"><span class="status-dot"></span> GROWTH &amp; DATA OPS</span>
     </div>
@@ -126,10 +129,7 @@
     <section class="hero wrap">
       <div>
         <div class="hero-logo-frame">
-          <picture>
-            <source type="image/webp" srcset="images/tnk-tech-logo-460.webp">
-            <img class="hero-logo" src="images/tnk-tech-logo-460.png" alt="TNK Tech" width="460" height="258" fetchpriority="high" decoding="async">
-          </picture>
+          <img class="hero-logo" src="images/logo-tnk.svg" alt="TNK" width="330" height="116" fetchpriority="high" decoding="async">
         </div>
         <p class="kicker">TNK Tech • Growth &amp; Data Analytics</p>
         <h1>Eduardo <span class="gradient-text">Tanaka</span></h1>
@@ -434,6 +434,9 @@
   <footer>
     <div class="wrap footer-grid">
       <div>
+        <a class="footer-brand" href="#top" aria-label="TNK Tech">
+          <img src="images/logo-tnk-light.svg" alt="TNK" width="132" height="46" loading="lazy">
+        </a>
         <p class="footer-copy">© <span id="year"></span> Eduardo Tanaka • Growth Marketing &amp; Data Analytics</p>
         <div class="footer-links">
           <a href="/politica-privacidade.html">Política de Privacidade</a>

@@ -151,8 +151,6 @@ button { font: inherit; }
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: var(--bg-dark);
-  border: 1px solid rgba(27, 27, 27, 0.08);
   overflow: hidden;
   padding: 0;
   transition: transform 0.2s ease;
@@ -162,9 +160,7 @@ button { font: inherit; }
   width: 48px;
   height: 48px;
   object-fit: contain;
-  background: #05060a;
-  padding: 5px;
-  border-radius: 13px;
+  display: block;
 }
 .nav-status {
   display: inline-flex;
@@ -277,12 +273,11 @@ button { font: inherit; }
 }
 .hero-logo-frame {
   position: relative;
-  width: min(220px, 58vw);
-  margin: 0 auto 1.6rem;
-  padding: 3px;
-  border-radius: 26px;
-  background: var(--bg-dark);
-  box-shadow: var(--shadow-soft);
+  width: min(280px, 72vw);
+  margin: 0 auto 1.75rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
   opacity: 0;
   animation: fadeUp 0.7s ease 0.05s forwards;
 }
@@ -291,8 +286,6 @@ button { font: inherit; }
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 23px;
-  background: #05060a;
 }
 .kicker {
   font-family: var(--font-mono);
@@ -768,6 +761,15 @@ footer {
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
+}
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+}
+.footer-brand img {
+  width: 132px;
+  height: auto;
+  display: block;
 }
 .footer-copy {
   color: rgba(253, 253, 253, 0.55);

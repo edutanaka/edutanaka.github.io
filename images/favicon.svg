@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TNK">
+  <rect width="128" height="128" rx="24" fill="#1b1b1b"/>
+  <g transform="translate(19.2 48.62) scale(0.27)">
+  <rect x="8" y="8" width="90" height="24" fill="#ffffff"/>
+  <rect x="41" y="8" width="24" height="100" fill="#ffffff"/>
+  <path d="M116 8 H140 V69.83 L190 8 H214 V108 H190 V46.17 L140 108 H116 Z" fill="#ffffff"/>
+  <rect x="248" y="8" width="24" height="100" fill="#ffffff"/>
+  <path d="M277.19,69.23 L326.73,29.35 L311.67,10.65 L262.14,50.53 Z" fill="#ffffff"/>
+  <path d="M262.14,65.47 L311.67,105.35 L326.73,86.65 L277.19,46.77 Z" fill="#ffffff"/>
+  <circle cx="231" cy="58" r="7" fill="#0aabb8"/>
+  </g>
+</svg>
