@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for agents working in this repository.
 
 ## Overview
 
-Static HTML site for edutanaka.me (personal portfolio/landing page), deployed via GitHub Pages. No build system — files are served as-is.
+Static HTML site for edutanaka.me (personal / consulting landing page), deployed via GitHub Pages behind Cloudflare. No build system — files are served as-is.
 
 ## Deployment
 
@@ -12,20 +12,26 @@ Static HTML site for edutanaka.me (personal portfolio/landing page), deployed vi
 
 ## Architecture
 
-Each directory is an independent mini-app or page:
+Each directory/page is independent:
 
-- **`index.html`** — Main landing page: dark space-themed with CSS animations (stars, nebula, typing effect) and Google Tag Manager (GTM-P9646W2Z) via first-party server-side endpoint `st.edutanaka.me`.
-- **`test.html`** — Staging/testing page used to try analytics integrations before promoting to `index.html`.
-- **`whatsapp/`** — WhatsApp Business API embedded signup flow; communicates with Facebook SDK and handles `FINISH`/`CANCEL`/`ERROR` postMessage events.
-- **`chatwoot/`** — Chatwoot dashboard app; uses postMessage API for iframe communication.
+- **`index.html`** — Main landing page (dark growth/data theme, Sankey “como ajudo”, portfolio, WhatsApp CTA). Self-hosted fonts under `fonts/`. Logo assets as WebP/PNG under `images/`.
 - **`politica-privacidade.html` / `termo-uso.html`** — Legal pages in Portuguese.
+- **`robots.txt` / `sitemap.xml`** — Crawl rules and indexable URLs.
+- **`whatsapp/`** — Meta WhatsApp Embedded Signup lab page (noindex; not part of the public marketing funnel).
+- **`chatwoot/`** — Chatwoot dashboard app stub (noindex).
 
-## Analytics & Integrations
+## Analytics & Integrations (production)
 
-The site integrates multiple analytics and marketing tools. Changes here are sensitive:
+Production tracking on `index.html` is **Cloudflare Zaraz only** (edge-injected; not a GTM snippet in the HTML):
 
-- **Google Tag Manager** (`GTM-P9646W2Z`) — loaded on `index.html` via first-party server-side container at `st.edutanaka.me`.
-- **RudderStack** — currently on `test.html` only; key `38nVyRQkSUXQU7qeADacsNDy6G2`, dataplane `edutanakaifrbb.dataplane.rudderstack.com`.
-- **Meta / Facebook SDK** — used in `whatsapp/index.html` for embedded signup.
+- **GA4**, **Meta Pixel / CAPI**, and **Google Ads** are configured in Zaraz for the `edutanaka.me` zone.
+- **`tnk_eid` bootstrap** in `index.html` persists an ID in `localStorage` + cookie and calls `zaraz.set("external_id", …)` for Meta EMQ. Keep this script intact when editing the head.
+- **GTM containers** (`GTM-P9646W2Z` web / server container tagged at `st.edutanaka.me/metrics`) may still exist in Tag Manager for other work, but they are **not loaded** by the current landing page. Do not re-add a GTM/sGTM loader unless intentionally migrating off Zaraz.
 
-When moving an integration from `test.html` to `index.html` (or vice versa), verify the SDK snippet, write key/endpoint, and any event calls are all transferred consistently.
+Lead CTA: WhatsApp `https://wa.me/12086469930` (with prefilled `text` on the landing CTAs). Zaraz click listeners typically match `a[href*="wa.me"]` / Instagram links.
+
+## Notes for edits
+
+- Prefer keeping the visual design of the landing page.
+- Staging/lab HTML that is not the main funnel should stay out of `sitemap.xml` and blocked or `noindex`’d.
+- Cloudflare / Zaraz / GTM / sGTM hosting changes are outside this repo.
