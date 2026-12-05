@@ -14,7 +14,7 @@ Static HTML site for edutanaka.me (personal / consulting landing page), deployed
 
 Each directory/page is independent:
 
-- **`index.html`** — Main landing page (dark growth/data theme, Sankey “como ajudo”, portfolio, WhatsApp CTA). Self-hosted fonts under `fonts/`. Logo assets as WebP/PNG under `images/`.
+- **`index.html`** — Main landing page (light Peppermint-inspired studio theme, Sankey “como ajudo”, portfolio, WhatsApp CTA). Styles in `css/site.css`. Self-hosted fonts under `fonts/` (Archivo + Source Code Pro). Logo assets as WebP/PNG under `images/`.
 - **`politica-privacidade.html` / `termo-uso.html`** — Legal pages in Portuguese.
 - **`robots.txt` / `sitemap.xml`** — Crawl rules and indexable URLs.
 - **`whatsapp/`** — Meta WhatsApp Embedded Signup lab page (noindex; not part of the public marketing funnel).
