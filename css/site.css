@@ -689,13 +689,19 @@ section { padding: var(--section-y) 0; }
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
   margin-bottom: 0.85rem;
 }
 .card-identity {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+.card-copy {
+  min-width: 0;
 }
 .card-avatar {
   width: 38px;
@@ -705,21 +711,12 @@ section { padding: var(--section-y) 0; }
   border: 1px solid var(--hairline);
   flex-shrink: 0;
 }
-.card-avatar--icon {
-  display: grid;
-  place-items: center;
-  background: var(--bg-soft);
-  color: var(--muted);
-}
-.card-avatar--icon svg {
-  width: 18px;
-  height: 18px;
-}
 .card-identity h3 {
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 .card-role {
   margin: 0.15rem 0 0;
@@ -729,12 +726,14 @@ section { padding: var(--section-y) 0; }
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--label);
+  overflow-wrap: anywhere;
 }
 .card-desc {
   margin: 0 0 0.85rem;
   font-size: 0.9rem;
   line-height: 1.45;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .ig {
   display: inline-flex;
@@ -743,7 +742,11 @@ section { padding: var(--section-y) 0; }
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--muted);
-  flex-shrink: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+.ig span {
+  overflow-wrap: anywhere;
 }
 .ig:hover { color: var(--text); }
 .pills {
