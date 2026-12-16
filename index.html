@@ -38,7 +38,13 @@
           "https://instagram.com/eduardotanaka1",
           "https://wa.me/12086469930"
         ],
-        "worksFor": { "@id": "https://edutanaka.me/#org" }
+        "worksFor": { "@id": "https://edutanaka.me/#org" },
+        "memberOf": {
+          "@type": "Church",
+          "name": "IPB Rocha Eterna",
+          "alternateName": "Igreja Presbiteriana Rocha Eterna",
+          "url": "https://www.instagram.com/ipb.rochaeterna/"
+        }
       },
       {
         "@type": "Organization",
@@ -421,10 +427,11 @@
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="Filtrar portfólio por especialidade">
-        <button type="button" class="filter-btn is-active" data-filter="all">Todos (11)</button>
+        <button type="button" class="filter-btn is-active" data-filter="all">Todos (12)</button>
         <button type="button" class="filter-btn" data-filter="growth">Growth &amp; Lançamentos</button>
         <button type="button" class="filter-btn" data-filter="high-ticket">Imersão High-Ticket</button>
         <button type="button" class="filter-btn" data-filter="data-ai">Data Pipeline, WhatsApp &amp; IA</button>
+        <button type="button" class="filter-btn" data-filter="volunteer">Trabalho voluntário</button>
       </div>
 
       <div class="portfolio" id="portfolio-grid"></div>
@@ -470,29 +477,53 @@
       { name: "Loovi", services: ["Lançamentos"], handle: "loovi", tags: ["growth"] },
       { name: "Doutora Elisiane", services: ["Lançamentos"], handle: "doutoraelisiane", tags: ["growth"] },
       { name: "Kenia Gama", services: ["Lançamento"], handle: "keniagama", tags: ["growth"] },
+      {
+        name: "IPB Rocha Eterna",
+        role: "Líder técnico da transmissão",
+        description: "Liderança técnica da transmissão ao vivo dos cultos: câmeras, áudio, software de transmissão e escala da equipe.",
+        services: ["Trabalho voluntário", "Transmissão ao vivo"],
+        handle: "ipb.rochaeterna",
+        igUrl: "https://www.instagram.com/ipb.rochaeterna/",
+        tags: ["volunteer"],
+        avatar: "broadcast"
+      },
     ];
 
     const classifyPill = (service) => {
       const s = service.toLowerCase();
+      if (s.includes("volunt") || s.includes("transmiss")) return "volunteer";
       if (s.includes("etl") || s.includes("data")) return "data";
       if (s.includes("ia") || s.includes("whatsapp") || s.includes("app") || s.includes("teleconsulta")) return "ai";
       return "growth";
     };
 
+    const broadcastIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>`;
+
     const grid = document.getElementById("portfolio-grid");
     const igIcon = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
-    grid.innerHTML = clients.map((c) => `
+    grid.innerHTML = clients.map((c) => {
+      const avatar = c.avatar === "broadcast"
+        ? `<span class="card-avatar card-avatar--icon" aria-hidden="true">${broadcastIcon}</span>`
+        : `<img class="card-avatar" src="images/portfolio/${c.handle}.jpg" alt="" width="38" height="38" loading="lazy" decoding="async">`;
+      const role = c.role ? `<p class="card-role">${c.role}</p>` : "";
+      const desc = c.description ? `<p class="card-desc">${c.description}</p>` : "";
+      const igHref = c.igUrl || `https://instagram.com/${c.handle}`;
+      return `
       <article class="card" data-tags="${c.tags.join(",")}">
         <div class="card-top">
           <div class="card-identity">
-            <img class="card-avatar" src="images/portfolio/${c.handle}.jpg" alt="" width="38" height="38" loading="lazy" decoding="async">
-            <h3>${c.name}</h3>
+            ${avatar}
+            <div>
+              <h3>${c.name}</h3>
+              ${role}
+            </div>
           </div>
-          <a class="ig" href="https://instagram.com/${c.handle}" target="_blank" rel="noopener">${igIcon} @${c.handle}</a>
+          <a class="ig" href="${igHref}" target="_blank" rel="noopener">${igIcon} @${c.handle}</a>
         </div>
+        ${desc}
         <div class="pills">${c.services.map((s) => `<span class="pill" data-cat="${classifyPill(s)}">${s}</span>`).join("")}</div>
-      </article>
-    `).join("");
+      </article>`;
+    }).join("");
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
