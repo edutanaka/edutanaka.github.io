@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Spec Samples — Content Strategy &amp; Paid Media for Self-Storage Real Estate | Eduardo Tanaka</title>
+  <meta name="description" content="Spec / concept samples by Eduardo Tanaka: investor content, paid media, HubSpot lifecycle and server-side tracking for a US self-storage real estate investment firm.">
+  <meta name="theme-color" content="#fdfdfd">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <script>
+    /* Persistent external_id for Meta EMQ via Zaraz */
+    (function () {
+      var KEY = "tnk_eid";
+      var eid = null;
+      try {
+        eid = localStorage.getItem(KEY);
+        if (!eid) {
+          var m = document.cookie.match(/(?:^|; )tnk_eid=([^;]*)/);
+          if (m) eid = decodeURIComponent(m[1]);
+        }
+        if (!eid) {
+          eid = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+        }
+        localStorage.setItem(KEY, eid);
+      } catch (e) {
+        eid = eid || (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+      }
+      document.cookie = KEY + "=" + encodeURIComponent(eid) +
+        "; path=/; max-age=31536000; SameSite=Lax; Secure";
+
+      function apply() {
+        if (window.zaraz && typeof zaraz.set === "function") {
+          zaraz.set("external_id", eid);
+          return true;
+        }
+        return false;
+      }
+      if (!apply()) {
+        var n = 0;
+        var t = setInterval(function () {
+          if (apply() || ++n > 50) clearInterval(t);
+        }, 50);
+      }
+    })();
+  </script>
+  <link rel="preload" href="../fonts/Archivo-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/SourceCodePro-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/samples.css">
+</head>
+<body class="samples">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="blob" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-brand">
+      <a class="sp-logo" href="/" aria-label="Eduardo Tanaka — home">
+        <img src="../images/logo-tnk.svg" alt="TNK" width="84" height="29" decoding="async">
+      </a>
+      <span class="nav-status"><span class="status-dot"></span> Spec Samples</span>
+    </div>
+    <a class="sp-nav-link" href="#next-step">Let&rsquo;s talk <span>&rarr; next step</span></a>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="sp-hero wrap">
+      <p class="kicker">Interview samples &bull; Content Strategy &amp; Paid Media</p>
+      <h1>Investor growth system for a US self-storage fund</h1>
+      <p class="sp-lede">
+        Six working samples showing how I would connect founder-led content, Meta Ads, and HubSpot into one
+        measurable path: from first touch to an accredited investor on a call with your Head of Investor Relations.
+      </p>
+
+      <div class="sp-banner" role="note">
+        <span class="sp-banner-tag">Spec / Concept</span>
+        <p>
+          <strong>These are spec samples, not client work.</strong> I created them to show my approach to content strategy,
+          paid media, and investor acquisition for a US self-storage real estate investment firm. Names such as
+          <span class="sp-placeholder">[Firm Name]</span> and <span class="sp-placeholder">[Fund IV]</span> are placeholders.
+          No performance figures, returns, or testimonials are implied or invented.
+        </p>
+      </div>
+
+      <nav class="sp-jump" aria-label="Jump to sample">
+        <a href="#investor-email"><span>01</span> Investor email</a>
+        <a href="#linkedin"><span>02</span> Founder LinkedIn</a>
+        <a href="#aeo-article"><span>03</span> SEO / AEO article</a>
+        <a href="#video-script"><span>04</span> 60s video script</a>
+        <a href="#blueprint"><span>05</span> Tracking blueprint</a>
+        <a href="#ai-workflow"><span>06</span> AI workflow</a>
+      </nav>
+
+      <div class="sp-strengths">
+        <span class="sp-strengths-label">What I bring</span>
+        <span class="pill" data-cat="growth">Meta Ads</span>
+        <span class="pill" data-cat="data">Server-side tracking &amp; CAPI</span>
+        <span class="pill" data-cat="data">UTM architecture</span>
+        <span class="pill" data-cat="growth">HubSpot lifecycle</span>
+        <span class="pill" data-cat="growth">Landing pages</span>
+        <span class="pill" data-cat="ai">AI-assisted content</span>
+      </div>
+    </section>
+
+    <!-- 01 Investor email -->
+    <section class="wrap" id="investor-email">
+      <div class="sp-head">
+        <span class="section-eyebrow">// 01 &bull; Investor email / newsletter</span>
+        <h2>A founder memo that earns the intro call</h2>
+        <p>Short, plain-spoken, and specific about how the firm thinks. One idea, one ask, compliant by default.</p>
+      </div>
+
+      <div class="sp-grid">
+        <article class="sp-artifact" aria-label="Sample investor email">
+          <div class="sp-artifact-bar"><span class="sp-dots"><i></i><i></i><i></i></span><span>Email &bull; Founder&rsquo;s voice</span></div>
+          <dl class="sp-meta">
+            <div><dt>Subject</dt><dd class="is-subject">Why we underwrite the operator before the asset</dd></div>
+            <div><dt>Preview text</dt><dd>A short note on self-storage, new supply, and the discipline behind the numbers.</dd></div>
+            <div><dt>Audience</dt><dd>Opted-in accredited investors interested in US self-storage</dd></div>
+            <div><dt>Goal</dt><dd>Book a 15-minute intro call with the Head of IR</dd></div>
+          </dl>
+          <div class="sp-artifact-body sp-letter">
+            <p>Hi <span class="sp-placeholder">[First Name]</span>,</p>
+            <p>When people ask why <span class="sp-placeholder">[Firm Name]</span> focuses on self-storage, they usually expect an answer about demand. Demand matters. But in our experience, the outcome of a storage investment is shaped long before a tenant rents a unit. It&rsquo;s shaped by where you buy and how well you operate.</p>
+            <p>Two principles guide every acquisition we review:</p>
+            <p><strong>Supply discipline.</strong> We spend more time studying what could be built near a facility than what&rsquo;s already there. Zoning, land availability, and the local development pipeline tell us more about a submarket&rsquo;s durability than one strong year of rents.</p>
+            <p><strong>Operational rigor.</strong> Storage is an operating business wearing a real estate jacket. Pricing, staffing, delinquency management, and digital lead capture are where a well-run facility separates from an average one. We treat them as part of underwriting, not an afterthought.</p>
+            <p><span class="sp-placeholder">[Fund IV]</span> is built on that same philosophy. If you&rsquo;d like to see how we evaluate markets, how we report to investors, and whether the fund fits your portfolio, our Head of Investor Relations, <span class="sp-placeholder">[Name]</span>, would be glad to walk you through it.</p>
+            <span class="sp-cta">Book a 15-minute intro call &rarr;</span>
+            <p>No pressure and no hour-long deck. Just a straight conversation.</p>
+            <p class="sp-signoff"><strong><span class="sp-placeholder">[Founder Name]</span></strong><span>Founder &amp; Managing Partner, [Firm Name]</span></p>
+            <p class="sp-disclaimer">For accredited investors only. This message is for informational purposes and is not an offer to sell, or a solicitation of an offer to buy, any security. Any offering is made only through the fund&rsquo;s official offering documents. All investments involve risk, including possible loss of principal. Past performance does not guarantee future results.</p>
+          </div>
+        </article>
+
+        <aside class="sp-notes">
+          <h3>Strategist notes</h3>
+          <ul>
+            <li><strong>Subject line sells a point of view,</strong> not a product. It filters for readers who care about how the money is managed.</li>
+            <li><strong>About 240 words.</strong> Readable on a phone in under 90 seconds, which is how most investors will open it.</li>
+            <li><strong>One CTA, low friction:</strong> a 15-minute call with a named person, booked directly in HubSpot Meetings.</li>
+            <li><strong>No numbers that need a footnote.</strong> Qualitative thesis only; returns stay in the offering documents.</li>
+            <li><strong>CTA link carries UTMs</strong> (<span class="sp-mono-inline">utm_source=hubspot&amp;utm_medium=email</span>) so booked calls attribute to the newsletter.</li>
+          </ul>
+          <p class="sp-notes-foot">Test plan: A/B the subject line on a 20% holdout, then send the winner. Measure success by calls booked, not opens.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02 LinkedIn -->
+    <section class="wrap" id="linkedin">
+      <div class="sp-head">
+        <span class="section-eyebrow">// 02 &bull; Founder LinkedIn post</span>
+        <h2>Thought leadership that sounds like an operator</h2>
+        <p>A clear hook, short lines, and one concrete idea an LP can repeat at dinner. No hype and no emoji confetti.</p>
+      </div>
+
+      <div class="sp-grid">
+        <article class="sp-artifact" aria-label="Sample LinkedIn post">
+          <div class="sp-artifact-body">
+            <div class="sp-li-head">
+              <div class="sp-avatar" aria-hidden="true">FN</div>
+              <div><strong>[Founder Name]</strong><span>Founder &amp; Managing Partner, [Firm Name]</span></div>
+            </div>
+            <div class="sp-li-body">
+              <p class="is-hook">Most commercial real estate debates are about the asset.<br>In self-storage, I&rsquo;ve learned the real debate is about the operator.</p>
+              <p>Two facilities on the same street can look identical on paper. Same square footage, same unit mix, same rents.</p>
+              <p>A few years later, one is a strong investment and the other is a lesson.</p>
+              <p>The difference is rarely the building. It&rsquo;s usually:</p>
+              <ul>
+                <li>How pricing is managed week to week, not once a year</li>
+                <li>How fast a web inquiry becomes a rented unit</li>
+                <li>How delinquencies are handled before they become write-offs</li>
+                <li>Whether anyone checked what could be built two miles away</li>
+              </ul>
+              <p>That last one matters more than most people think. In storage, new supply is the risk hiding in plain sight. A great year of rents can invite three new competitors.</p>
+              <p>Compared with office or retail, storage has simpler buildings, month-to-month leases, and fewer moving parts. That simplicity is a strength, but only when the operation behind it is disciplined.</p>
+              <p>So we underwrite a submarket&rsquo;s supply pipeline as carefully as the rent roll, and the operating plan as carefully as the purchase price.</p>
+              <p>Real estate rewards patience. Self-storage also rewards execution.</p>
+              <p>For the operators and LPs here: what&rsquo;s the first thing you look at in a storage deal?</p>
+            </div>
+          </div>
+          <div class="sp-li-actions" aria-hidden="true"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
+        </article>
+
+        <aside class="sp-notes">
+          <h3>Strategist notes</h3>
+          <ul>
+            <li><strong>The hook works in the first two lines,</strong> before LinkedIn&rsquo;s &ldquo;see more&rdquo; fold.</li>
+            <li><strong>Contrast frame</strong> (same street, different outcome) makes an abstract thesis tangible.</li>
+            <li><strong>Closing question invites peers,</strong> which tends to pull in qualified comments from operators and LPs, not just likes.</li>
+            <li><strong>No link in the post.</strong> The intro-call link goes in the first comment and the profile Featured section, with UTMs.</li>
+            <li><strong>Repurposed:</strong> the same thesis powers ad angle &ldquo;Same street, different outcome&rdquo; in sample 05.</li>
+          </ul>
+          <p class="sp-notes-foot">Cadence: 2&ndash;3 founder posts per week, one per week from the Head of IR on process and investor experience.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 03 SEO / AEO / GEO -->
+    <section class="wrap" id="aeo-article">
+      <div class="sp-head">
+        <span class="section-eyebrow">// 03 &bull; SEO / AEO / GEO article excerpt</span>
+        <h2>Written to rank, and to be quoted by AI answer engines</h2>
+        <p>Search-intent title, a direct answer up top, structured criteria, and a Q&amp;A block that ChatGPT, Perplexity, and Google AI Overviews can cite cleanly.</p>
+      </div>
+
+      <article class="sp-artifact" aria-label="Sample SEO and AEO article excerpt">
+        <div class="sp-serp">
+          <p class="sp-serp-url">[firm].com &rsaquo; insights &rsaquo; how-to-evaluate-a-self-storage-fund</p>
+          <p class="sp-serp-title">How to Evaluate a Self-Storage Fund: A Checklist for Accredited Investors</p>
+          <p class="sp-serp-desc">The five areas to review before investing in a self-storage fund or syndication: sponsor, supply risk, business plan, fees, and reporting.</p>
+        </div>
+        <div class="sp-artifact-body">
+          <p class="sp-tagline-mono">H1 &bull; Primary intent: &ldquo;how to evaluate a self-storage fund&rdquo;</p>
+          <strong class="sp-h1">How to Evaluate a Self-Storage Fund: A Checklist for Accredited Investors</strong>
+          <p class="sp-byline">By <span class="sp-placeholder">[Author Name]</span>, Head of Investor Relations at [Firm Name] &bull; Reviewed by [Founder Name] &bull; Updated [Month YYYY]</p>
+
+          <div class="sp-tldr">
+            <p class="sp-tagline-mono">Direct answer / TL;DR</p>
+            <p>To evaluate a self-storage fund or syndication, review five areas: the sponsor&rsquo;s operating track record, new-supply risk in each submarket, the business plan behind value creation, the fee and capital structure, and the quality of investor reporting. Ask for verifiable operating history rather than projections alone, and review the offering documents with a qualified advisor.</p>
+          </div>
+
+          <h3 class="sp-h2">The five-point evaluation framework</h3>
+          <div class="sp-table-wrap">
+            <table class="sp-table">
+              <thead><tr><th>Area</th><th>What to ask</th><th>Green flag</th><th>Red flag</th></tr></thead>
+              <tbody>
+                <tr><td>Sponsor &amp; operator</td><td>Who runs the facilities day to day, in-house or a third party?</td><td class="sp-good">Documented operating history; clear roles and accountability</td><td class="sp-bad">Track record that exists only as projections</td></tr>
+                <tr><td>Submarket supply</td><td>What is planned or permitted within the trade area?</td><td class="sp-good">Supply study using zoning and permit data</td><td class="sp-bad">Rent-growth assumptions with no supply analysis</td></tr>
+                <tr><td>Business plan</td><td>Where does value creation come from?</td><td class="sp-good">Specific levers: expansion, pricing systems, management upgrades</td><td class="sp-bad">Plan depends mainly on market appreciation</td></tr>
+                <tr><td>Capital &amp; fees</td><td>How is debt structured? How are fees and carried interest set?</td><td class="sp-good">Conservative leverage, plainly disclosed fees, sponsor co-investment</td><td class="sp-bad">Fees hard to find; heavy short-term debt</td></tr>
+                <tr><td>Reporting</td><td>How often, and with what level of detail?</td><td class="sp-good">Defined cadence with property-level operating metrics</td><td class="sp-bad">Irregular, narrative-only updates</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sp-h2">Common questions</h3>
+          <dl class="sp-qa">
+            <div><dt>What is a self-storage fund?</dt><dd>A self-storage fund is a pooled investment vehicle that acquires and operates multiple storage facilities. Investors own an interest in the fund rather than a single property. These funds are typically offered privately to accredited investors.</dd></div>
+            <div><dt>How is a fund different from a syndication?</dt><dd>A syndication usually raises capital for one identified property. A fund raises capital first and invests across several properties or markets, which adds diversification but means investors rely more on the sponsor&rsquo;s selection process.</dd></div>
+            <div><dt>Who qualifies as an accredited investor?</dt><dd>Under SEC rules, individuals generally qualify with income above $200,000 ($300,000 with a spouse or partner) in each of the last two years, a net worth above $1 million excluding a primary residence, or certain professional licenses such as the Series 7, 65, or 82. Confirm your status with your advisor.</dd></div>
+            <div><dt>What are the main risks in self-storage investing?</dt><dd>Key risks include new competing supply, weak operational execution, interest-rate and refinancing risk, limited liquidity during the hold period, and sponsor risk. Past performance does not guarantee future results.</dd></div>
+          </dl>
+
+          <div class="sp-tech">
+            <div>
+              <h4>Technical &amp; entity layer</h4>
+              <ul>
+                <li><code>Article</code> + <code>FAQPage</code> JSON-LD, mirroring the visible Q&amp;A exactly.</li>
+                <li><code>author</code> as a <code>Person</code> with <code>sameAs</code> (LinkedIn) and a real bio page for E-E-A-T.</li>
+                <li><code>about</code> entities: self-storage, real estate fund, accredited investor.</li>
+                <li>One question, one self-contained answer: the format AI engines lift verbatim.</li>
+                <li>Consistent definitions across the site, a visible &ldquo;Updated&rdquo; date, and internal links to fund-process pages.</li>
+                <li>Google limits FAQ rich results to a few site types, so the FAQ markup is there for machine readability, not SERP decoration.</li>
+              </ul>
+            </div>
+<pre class="sp-code" aria-label="JSON-LD excerpt"><span class="c">// excerpt</span>
+{
+  <span class="k">"@context"</span>: <span class="s">"https://schema.org"</span>,
+  <span class="k">"@graph"</span>: [
+    {
+      <span class="k">"@type"</span>: <span class="s">"Article"</span>,
+      <span class="k">"headline"</span>: <span class="s">"How to Evaluate a Self-Storage Fund"</span>,
+      <span class="k">"author"</span>: { <span class="k">"@id"</span>: <span class="s">"[firm].com/#ir-head"</span> },
+      <span class="k">"about"</span>: [<span class="s">"Self storage"</span>, <span class="s">"Accredited investor"</span>],
+      <span class="k">"dateModified"</span>: <span class="s">"[YYYY-MM-DD]"</span>
+    },
+    {
+      <span class="k">"@type"</span>: <span class="s">"FAQPage"</span>,
+      <span class="k">"mainEntity"</span>: [{
+        <span class="k">"@type"</span>: <span class="s">"Question"</span>,
+        <span class="k">"name"</span>: <span class="s">"What is a self-storage fund?"</span>,
+        <span class="k">"acceptedAnswer"</span>: { <span class="k">"@type"</span>: <span class="s">"Answer"</span>, <span class="k">"text"</span>: <span class="s">"..."</span> }
+      }]
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 04 Video script -->
+    <section class="wrap" id="video-script">
+      <div class="sp-head">
+        <span class="section-eyebrow">// 04 &bull; 60-second video / webinar hook</span>
+        <h2>A script built to be spoken, not read</h2>
+        <p>For the Founder or Head of IR on camera. About 150 words at a natural pace, with visual and lower-third cues for the editor.</p>
+      </div>
+
+      <div class="sp-grid">
+        <article class="sp-artifact" aria-label="Sample 60-second video script">
+          <div class="sp-artifact-bar"><span>Script &bull; 0:60 &bull; 9:16 + 16:9</span><span>Talent: [Founder Name]</span></div>
+          <div class="sp-artifact-body">
+            <div class="sp-timebar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="sp-beats">
+              <div class="sp-beat">
+                <div class="sp-beat-time">0:00&ndash;0:08<span>Hook</span></div>
+                <p class="sp-beat-copy">&ldquo;Two self-storage facilities. Same street, same size, same rents. A few years later, one&rsquo;s a great investment, and one isn&rsquo;t. Here&rsquo;s why.&rdquo;</p>
+                <div class="sp-beat-visual"><b>Visual</b>Split screen of two similar facilities; slow push-in.<span class="sp-lower-third">[Founder Name] &bull; Founder, [Firm Name]</span></div>
+              </div>
+              <div class="sp-beat">
+                <div class="sp-beat-time">0:08&ndash;0:25<span>Market context</span></div>
+                <p class="sp-beat-copy">&ldquo;Storage gets a lot of investor attention, and for good reason. It&rsquo;s a simple, needs-driven product with month-to-month leases. But attention cuts both ways. When an asset class gets popular, developers follow. New supply is the risk most people underestimate.&rdquo;</p>
+                <div class="sp-beat-visual"><b>Visual</b>Animated submarket map; new-development pins appear one by one.<span class="sp-lower-third">New supply: the hidden risk</span></div>
+              </div>
+              <div class="sp-beat">
+                <div class="sp-beat-time">0:25&ndash;0:45<span>Operational thesis</span></div>
+                <p class="sp-beat-copy">&ldquo;So we do two things differently. We study what could be built near a facility before we look at what&rsquo;s already there. And we treat operations, like pricing, staffing, and how fast an inquiry becomes a rental, as part of underwriting. Storage is an operating business. We invest like it.&rdquo;</p>
+                <div class="sp-beat-visual"><b>Visual</b>B-roll: facility office, keypad gate, generic ops dashboard (no real figures).<span class="sp-lower-third">Supply-first underwriting &bull; Operations-led value</span></div>
+              </div>
+              <div class="sp-beat">
+                <div class="sp-beat-time">0:45&ndash;1:00<span>CTA</span></div>
+                <p class="sp-beat-copy">&ldquo;If you&rsquo;re an accredited investor exploring self-storage, join our next investor briefing. We&rsquo;ll walk through how we evaluate markets and answer your questions directly. The link is below.&rdquo;</p>
+                <div class="sp-beat-visual"><b>Visual</b>End card: &ldquo;Investor Briefing &bull; [Date]&rdquo; + register button.<span class="sp-lower-third">For accredited investors only. Not an offer to sell securities.</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="sp-notes">
+          <h3>Strategist notes</h3>
+          <ul>
+            <li><strong>Hook in under three seconds</strong> with a visual contrast, so it holds attention with the sound off.</li>
+            <li><strong>Burned-in captions</strong> and both aspect ratios: Reels and Stories (9:16), feed and YouTube (16:9).</li>
+            <li><strong>Doubles as the webinar opener,</strong> so the ad sets the exact expectation the live session delivers on.</li>
+            <li><strong>Cut-downs:</strong> 15-second hook-only versions for retargeting video viewers, tested by angle.</li>
+            <li><strong>Disclaimer super on the end card</strong> keeps the asset reusable across channels without re-editing.</li>
+          </ul>
+          <p class="sp-notes-foot">Recorded in one session with a teleprompter; 3&ndash;4 takes per beat give the editor room to tighten.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05 Blueprint -->
+    <section class="wrap" id="blueprint">
+      <div class="sp-head">
+        <span class="section-eyebrow">// 05 &bull; Paid media + HubSpot + tracking blueprint</span>
+        <h2>From ad click to committed investor, measured end to end</h2>
+        <p>Meta should optimize for investor quality, not cheap leads. That only happens when CRM milestones flow back to the ad platform through a clean, first-party data layer.</p>
+      </div>
+
+      <div class="sp-panel sp-flow-shell" role="figure" aria-label="Acquisition and tracking architecture">
+        <div class="sp-flow">
+          <div class="sp-node">
+            <span class="sp-node-step">01 &bull; Acquire</span>
+            <h3>Meta Ads</h3>
+            <p>Education campaigns build warm audiences; webinar and checklist campaigns convert them.</p>
+            <div class="pills"><span class="pill" data-cat="growth">UTM taxonomy</span></div>
+          </div>
+          <div class="sp-node">
+            <span class="sp-node-step">02 &bull; Capture</span>
+            <h3>Landing page &amp; registration</h3>
+            <p>First- and last-touch UTMs, fbp/fbc, external_id, and an accredited self-attestation prompt.</p>
+            <div class="pills"><span class="pill" data-cat="data">First-party IDs</span></div>
+          </div>
+          <div class="sp-node is-key">
+            <span class="sp-node-step">03 &bull; Collect</span>
+            <h3>Server-side tracking &amp; CAPI</h3>
+            <p>Events routed through a first-party endpoint, deduplicated with the Pixel, resilient to iOS and browser loss.</p>
+            <div class="pills"><span class="pill" data-cat="data">event_id dedup</span></div>
+          </div>
+          <div class="sp-node">
+            <span class="sp-node-step">04 &bull; Qualify</span>
+            <h3>HubSpot lifecycle &amp; IR handoff</h3>
+            <p>Lifecycle stages, scoring, and instant routing to the Head of IR with alerts and tasks.</p>
+            <div class="pills"><span class="pill" data-cat="growth">Workflows</span></div>
+          </div>
+          <div class="sp-node is-key">
+            <span class="sp-node-step">05 &bull; Learn</span>
+            <h3>Offline conversion loop</h3>
+            <p>IR call booked, accredited, and qualified milestones are sent back to Meta through the Conversions API.</p>
+            <div class="pills"><span class="pill" data-cat="ai">Quality signal</span></div>
+          </div>
+        </div>
+        <div class="sp-loop" aria-hidden="true">
+          <svg viewBox="0 0 1000 34" preserveAspectRatio="none">
+            <defs>
+              <marker id="sp-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#0aabb8"/>
+              </marker>
+            </defs>
+            <path d="M900 2 V22 Q900 30 892 30 H108 Q100 30 100 22 V6" fill="none" stroke="#0aabb8" stroke-width="1.6" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" marker-end="url(#sp-arrow)"/>
+          </svg>
+        </div>
+        <div class="sp-loop-label"><p>&#8634; Feedback loop: CRM milestones &rarr; Meta CAPI &rarr; delivery optimizes toward people who become qualified investor conversations</p></div>
+      </div>
+
+      <div class="sp-specs">
+        <div class="sp-panel">
+          <h3>01 &bull; Meta Ads</h3>
+          <h4>Two-tier campaign structure</h4>
+          <ul>
+            <li><strong>Education / awareness:</strong> 60s founder video, operator-insight statics, article promotion. Builds video-viewer and engager audiences.</li>
+            <li><strong>Webinar / lead magnet:</strong> &ldquo;Investor Briefing&rdquo; registration and a &ldquo;Self-Storage Due Diligence Checklist.&rdquo; Starts on the Lead event, then graduates to the <span class="sp-mono-inline">IRCallBooked</span> custom conversion once volume allows.</li>
+            <li><strong>Creative angles</strong> come from the content engine (sample 06): supply risk, operator discipline, &ldquo;same street, different outcome.&rdquo;</li>
+          </ul>
+<pre class="sp-code"><span class="k">utm_source</span>=meta
+<span class="k">utm_medium</span>=paid_social
+<span class="k">utm_campaign</span>={fund}_{objective}_{audience}_{yyyymm}
+             <span class="c"># fund4_webinar_lal-ircall_[yyyymm]</span>
+<span class="k">utm_content</span>={angle}_{format}_{variant}
+             <span class="c"># supply-risk_video60_v2</span>
+<span class="k">utm_id</span>={{campaign.id}}  <span class="k">utm_term</span>={{adset.id}}</pre>
+          <p class="sp-callout"><strong>Compliance gate:</strong> paid promotion of an offering assumes a structure that permits general solicitation (e.g., Rule 506(c) with accredited verification), or ads that stay strictly educational. Confirmed with counsel before launch, along with any Meta Special Ad Category requirements.</p>
+        </div>
+
+        <div class="sp-panel">
+          <h3>02 &bull; Landing page / registration</h3>
+          <h4>Capture everything attribution needs</h4>
+          <ul>
+            <li><strong>First-touch UTMs</strong> stored on first visit (first-party cookie + localStorage); <strong>last-touch</strong> overwritten each session. Both written to hidden fields and HubSpot contact properties.</li>
+            <li><strong><span class="sp-mono-inline">_fbp</span> and <span class="sp-mono-inline">_fbc</span></strong> (built from <span class="sp-mono-inline">fbclid</span>) plus a persistent first-party <span class="sp-mono-inline">external_id</span>, the same pattern this site uses.</li>
+            <li><strong>Qualification prompt:</strong> &ldquo;Are you an accredited investor?&rdquo; Yes / Not sure / No, with a plain-English definition link. Self-attestation routes the lead; formal verification happens later in subscription.</li>
+            <li><strong>Optional fields</strong> kept minimal: preferred call window and investing horizon. Every extra field must earn its place.</li>
+          </ul>
+        </div>
+
+        <div class="sp-panel">
+          <h3>03 &bull; Server-side tracking &amp; CAPI</h3>
+          <h4>First-party collection, deduplicated</h4>
+          <ul>
+            <li><strong>First-party endpoint</strong> on the firm&rsquo;s own subdomain (server-side GTM, Cloudflare Zaraz, or a Worker), so signals survive ad blockers and iOS restrictions.</li>
+            <li><strong>Pixel + CAPI share an <span class="sp-mono-inline">event_id</span></strong> so Meta deduplicates instead of double counting.</li>
+            <li><strong>Match quality:</strong> SHA-256 hashed email, phone, and name, plus IP, user agent, fbp, fbc, and external_id.</li>
+            <li><strong>Event map:</strong> <span class="sp-mono-inline">ViewContent</span> (article / video page) &rarr; <span class="sp-mono-inline">Lead</span> (registration) &rarr; <span class="sp-mono-inline">CompleteRegistration</span> (attended) &rarr; CRM events below.</li>
+          </ul>
+        </div>
+
+        <div class="sp-panel">
+          <h3>05 &bull; Offline conversion loop</h3>
+          <h4>Teach Meta what a good investor looks like</h4>
+          <ul>
+            <li><strong>Trigger:</strong> HubSpot lifecycle change fires a workflow (native ad-conversion-event sync, or a webhook to the server relay).</li>
+            <li><strong>Payload:</strong> event name, timestamp, hashed identifiers, and the original fbc/fbp/external_id for matching.</li>
+            <li><strong>Optimization path:</strong> Lead &rarr; <span class="sp-mono-inline">IRCallBooked</span> &rarr; <span class="sp-mono-inline">QualifiedOpportunity</span> as volume allows, plus value-based lookalike seeds.</li>
+            <li><strong>Privacy line:</strong> never send investment amounts, accreditation documents, or financial details to ad platforms. Milestones only.</li>
+          </ul>
+        </div>
+
+        <div class="sp-panel is-wide sp-stages">
+          <h3>04 &bull; HubSpot lifecycle &amp; IR handoff</h3>
+          <h4>Stage definitions, automation, and the signal each one sends back</h4>
+          <div class="sp-table-wrap">
+            <table class="sp-table">
+              <thead><tr><th>Stage</th><th>Entry criteria</th><th>Automation</th><th>Sent to Meta</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sp-stage-dot" style="background:#bcc0c4"></span>Lead</td><td>Registered for briefing or downloaded checklist</td><td>Confirmation + reminder sequence; source properties stamped</td><td><span class="sp-mono-inline">Lead</span></td></tr>
+                <tr><td><span class="sp-stage-dot" style="background:#3d7cff"></span>MQL &bull; Self-attested accredited</td><td>Answered &ldquo;Yes&rdquo; to accreditation and engaged (attended, replied, or clicked)</td><td>Head of IR alerted (email + Slack); booking link sent within minutes. &ldquo;Not sure&rdquo; goes to education nurture</td><td><span class="sp-mono-inline">AccreditedSelfAttested</span></td></tr>
+                <tr><td><span class="sp-stage-dot" style="background:#0aabb8"></span>IR call booked</td><td>Meeting booked via HubSpot Meetings</td><td>Prep task created with source, content consumed, and form answers; no-show recovery sequence</td><td><span class="sp-mono-inline">IRCallBooked</span></td></tr>
+                <tr><td><span class="sp-stage-dot" style="background:#088a94"></span>Qualified opportunity</td><td>IR confirms fit after call; deal created in the Investor pipeline</td><td>Document-request and follow-up tasks; founder intro for qualified prospects</td><td><span class="sp-mono-inline">QualifiedOpportunity</span></td></tr>
+                <tr><td><span class="sp-stage-dot" style="background:#1b1b1b"></span>Committed investor</td><td>Subscription documents signed and verified</td><td>Onboarding sequence; investor-portal handoff; referral ask later</td><td>Seed list for lookalikes (no amounts)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sp-notes-foot">Weekly scorecard: cost per IR call booked, show rate, cost per qualified opportunity, and source-to-commitment path. Reported by first touch and last touch so content and paid each get honest credit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 AI workflow -->
+    <section class="wrap" id="ai-workflow">
+      <div class="sp-head">
+        <span class="section-eyebrow">// 06 &bull; AI-assisted content &amp; landing page workflow</span>
+        <h2>One founder conversation, a full week of on-voice content</h2>
+        <p>How a lean, high-autonomy operator runs a consistent content and landing-page engine with AI, without sounding robotic or creating compliance risk.</p>
+      </div>
+
+      <div class="sp-pipeline">
+        <div class="sp-panel">
+          <h3>A &bull; Input &amp; voice system</h3>
+          <ul>
+            <li><strong>Founder voice guide:</strong> tone, sentence length, preferred vocabulary, and phrases we never use.</li>
+            <li><strong>Approved talking points:</strong> updated each quarter with the founder and Head of IR.</li>
+            <li><strong>Source library:</strong> every market fact tied to a citable source before it can appear in copy.</li>
+            <li><strong>Compliance red-lines:</strong> loaded into every prompt as hard constraints (see below).</li>
+          </ul>
+        </div>
+
+        <div class="sp-panel">
+          <h3>B &bull; 1-to-many repurposing pipeline</h3>
+          <div class="sp-hub">
+            <div class="sp-hub-source"><b>Source asset</b><span>One 15-minute founder voice memo or quarterly update</span></div>
+            <ol class="sp-steps">
+              <li>Transcribe and clean the recording.</li>
+              <li>Extract a structured brief: core thesis, stories, and any claims flagged for verification.</li>
+              <li>Draft each format with the voice guide and red-lines as system instructions.</li>
+              <li>Human edit for voice, then compliance review, then founder sign-off.</li>
+              <li>Publish, tag each asset in HubSpot, and track it by UTM.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sp-panel">
+          <h3>Outputs from one memo</h3>
+          <div class="sp-outputs">
+            <div class="sp-output"><a href="#investor-email">Investor email</a><span class="pill">01</span></div>
+            <div class="sp-output"><a href="#linkedin">2&ndash;3 LinkedIn posts</a><span class="pill">02</span></div>
+            <div class="sp-output"><a href="#aeo-article">AEO article draft</a><span class="pill">03</span></div>
+            <div class="sp-output"><a href="#video-script">60s video script</a><span class="pill">04</span></div>
+            <div class="sp-output"><a href="#blueprint">Meta ad angles &amp; hooks</a><span class="pill">05</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-specs">
+        <div class="sp-panel">
+          <h3>Compliance red-lines</h3>
+          <h4>Built into every prompt and every review</h4>
+          <div class="sp-redlines">
+            <div class="is-never">
+              <h5>Never</h5>
+              <ul>
+                <li>Promise or imply returns, yields, or distributions</li>
+                <li>&ldquo;Guaranteed,&rdquo; &ldquo;risk-free,&rdquo; &ldquo;safe,&rdquo; &ldquo;recession-proof&rdquo;</li>
+                <li>Projected IRRs or multiples in ads or social</li>
+                <li>AI-generated images presented as real properties</li>
+              </ul>
+            </div>
+            <div class="is-always">
+              <h5>Always</h5>
+              <ul>
+                <li>&ldquo;For accredited investors only&rdquo; where relevant</li>
+                <li>&ldquo;Not an offer to sell securities&rdquo; disclaimer</li>
+                <li>Cite the source for any market data point</li>
+                <li>Real photography for actual assets</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-panel">
+          <h3>C &bull; Landing page &amp; visual sprint</h3>
+          <h4>Fast to draft, slow to publish</h4>
+          <ul>
+            <li><strong>LP drafting:</strong> a brief becomes a wireframe and copy variants quickly; built as lightweight, fast-loading pages with tracking wired from the start.</li>
+            <li><strong>Visual and video prototyping:</strong> AI tools for concepts, storyboards, and motion tests, so the team approves direction before any production spend.</li>
+            <li><strong>Iteration:</strong> one variable per test (headline, hook, or form), read on qualified-call rate, not raw conversion rate.</li>
+          </ul>
+        </div>
+
+        <div class="sp-panel is-wide">
+          <h3>Mandatory human QA gate &bull; nothing ships without it</h3>
+          <ul class="sp-gate">
+            <li>Voice check against the founder guide</li>
+            <li>Every claim traced to an approved source</li>
+            <li>No return or yield language anywhere</li>
+            <li>Disclaimers and accredited-only language present</li>
+            <li>UTMs, events, and dedup verified in test mode</li>
+            <li>Founder or Head of IR sign-off logged</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next step -->
+    <section class="wrap" id="next-step">
+      <div class="sp-panel sp-close">
+        <div>
+          <span class="section-eyebrow">// Next step</span>
+          <h2>Let&rsquo;s tailor this to your fundraise.</h2>
+          <p>I&rsquo;d welcome the chance to walk through how I would adapt this system to your fund calendar, your Head of IR&rsquo;s process, and your current CRM and ad stack, starting with what&rsquo;s already working.</p>
+        </div>
+        <div class="sp-close-actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/eduardotanaka1" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://edutanaka.me/">Portfolio &bull; edutanaka.me</a>
+        </div>
+        <p class="sp-close-fine">All samples on this page are original spec work by Eduardo Tanaka, created for an interview process. They do not represent any real firm, fund, or offering, and nothing here is investment advice or an offer to sell securities.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="/" aria-label="Eduardo Tanaka — home">
+          <img src="../images/logo-tnk-light.svg" alt="TNK" width="132" height="45" loading="lazy" decoding="async">
+        </a>
+        <p class="footer-copy">Eduardo Tanaka &bull; Growth Marketing &amp; Data Analytics</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://edutanaka.me/">edutanaka.me</a>
+        <a href="https://www.linkedin.com/in/eduardotanaka1" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById("nav");
+      var onScroll = function () { nav.classList.toggle("is-solid", window.scrollY > 8); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>
