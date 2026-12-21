@@ -505,6 +505,17 @@ section { padding: var(--section-y) 0; }
   font-size: 0.88rem;
 }
 .sk-help-list li { margin: 0.2rem 0; }
+.sk-tech,
+.chart-note {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.85;
+}
+.sk-tech { margin-top: 0.6rem; }
+.chart-note { margin-top: 1rem; }
 
 /* Charts / metrics */
 .analytics-grid {
